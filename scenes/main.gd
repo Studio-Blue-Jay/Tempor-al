@@ -1,13 +1,12 @@
 extends Node2D
 
-
 var bad_inputs: int = 0
 @export var max_bad_inputs: int = 10 ## max incorrect key presses before hand of god triggers
 var input_paused: bool = false
+var dialogue_module = DialogueModule.new()
 
-
-# func _ready():
-#     pass
+func _ready() -> void:
+	Events.end_text.connect(_dialogue_played)
 
 func _unhandled_input(event: InputEvent):
 	# InputMap has "shift": Shift (latin equivalent)
@@ -20,7 +19,6 @@ func _unhandled_input(event: InputEvent):
 			bad_input()
 	elif event is InputEventMouseButton && !event.is_echo():
 		bad_input()
-
 
 func press_key():
 	$PlayerHand/AnimationPlayer.play("press_key")
@@ -36,11 +34,10 @@ func hand_of_god():
 	print_debug("hand of god triggered!")
 
 func advance_dialogue():
-	# %NarratorText.text = next dialogue block
-	%NarratorText.visible_ratio = 0.0
 	input_paused = true
-	var tween = get_tree().create_tween()
-	tween.tween_property(%NarratorText, "visible_ratio", 1.0, 2.0)
-	tween.tween_property(self, "input_paused", false, 0.0)
+	Events.start_text.emit(dialogue_module.get_next_dialogue_text())
+	
+func _dialogue_played():
+	input_paused = false
 
 # transition scene (change music)

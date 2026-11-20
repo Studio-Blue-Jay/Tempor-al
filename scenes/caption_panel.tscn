@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://3t1n4fcfnshk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnnho"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1640625, 0.1640625, 0.1640625, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="CaptionPanel" type="CanvasLayer" unique_id=2106379492]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=866281934]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 109.0
+grow_horizontal = 2
+rotation = -0.05235988
+pivot_offset_ratio = Vector2(1, 0)
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 150
+
+[node name="NarratorText" type="RichTextLabel" parent="MarginContainer" unique_id=906421582]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.15467653, 0.12957174, 0.4525491, 1)
+theme_override_colors/font_shadow_color = Color(0.22545117, 0.43951735, 0.8914868, 0.88235295)
+theme_override_constants/shadow_outline_size = 6
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 5
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum d
+"
+fit_content = true
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1694274989]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hnnho")
