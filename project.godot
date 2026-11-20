@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="blue-jay-game-off-jam"
+run/main_scene="uid://cy07mrnimmufw"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Events="*uid://csn5be6bmi7bp"
 
 [display]
 

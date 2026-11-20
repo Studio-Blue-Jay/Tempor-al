@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://dw1r5r183ry3i"]
+
+[ext_resource type="FontFile" uid="uid://c8lgsxfu2cn4q" path="res://assets/fonts/Outlaw Grizzly Hunter.ttf" id="1_w2c2u"]
+
+[resource]
+RichTextLabel/colors/default_color = Color(1, 1, 1, 1)
+RichTextLabel/colors/font_outline_color = Color(0.15467653, 0.12957174, 0.4525491, 1)
+RichTextLabel/colors/font_shadow_color = Color(0.22352941, 0.4392157, 0.8901961, 0.88235295)
+RichTextLabel/constants/outline_size = 6
+RichTextLabel/constants/shadow_offset_x = 2
+RichTextLabel/constants/shadow_offset_y = 1
+RichTextLabel/constants/shadow_outline_size = 6
+RichTextLabel/fonts/normal_font = ExtResource("1_w2c2u")
