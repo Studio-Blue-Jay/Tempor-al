@@ -47,16 +47,12 @@ _data = {
 [node name="World" type="Node2D" unique_id=411623420]
 script = ExtResource("1_o5qli")
 
-<<<<<<< HEAD
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1485005347]
 script = ExtResource("2_tbgi4")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=985414563]
-=======
 [node name="Room1" type="Node2D" parent="." unique_id=2060270122 groups=["Room1"]]
 
 [node name="Background" type="Sprite2D" parent="Room1" unique_id=985414563]
->>>>>>> origin/main
 modulate = Color(0.33984375, 0.33984375, 0.33984375, 1)
 scale = Vector2(9.007812, 5.078125)
 texture = ExtResource("2_0wfyh")
