@@ -5,12 +5,15 @@ var bad_inputs: int = 0
 var input_paused: bool = false
 
 var dialogue_module = DialogueModule.new()
+
 var room_idx: int = 0
 var room_groups = [
 	"Room1",
 	"Room2",
 	"Room3",
 ]
+var keys_removed: bool = false
+
 
 func _ready() -> void:
 	Events.end_text.connect(_dialogue_played)
@@ -21,6 +24,10 @@ func _ready() -> void:
 			node.set_visible(false)
 	for node in get_tree().get_nodes_in_group(room_groups[0]):
 		node.set_visible(true)
+
+	# keyboard starting state is intact
+	%Keyboard/Intact.set_visible(!keys_removed)
+	%Keyboard/KeysRemoved.set_visible(keys_removed)
 
 func _unhandled_input(event: InputEvent):
 	# InputMap has "shift": Shift (latin equivalent)
@@ -43,12 +50,16 @@ func press_key():
 func bad_input():
 	bad_inputs += 1
 	print_debug("bad input ", bad_inputs)
-	if bad_inputs > max_bad_inputs:
+	if bad_inputs > max_bad_inputs && !keys_removed:
 		hand_of_god()
 
 func hand_of_god():
 	# TODO:
 	print_debug("hand of god triggered!")
+	# update keyboard state, (non-shift-) keys removed
+	keys_removed = true
+	%Keyboard/Intact.set_visible(!keys_removed)
+	%Keyboard/KeysRemoved.set_visible(keys_removed)
 
 func advance_dialogue():
 	input_paused = true

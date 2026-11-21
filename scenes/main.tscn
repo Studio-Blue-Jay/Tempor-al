@@ -55,6 +55,7 @@ texture = ExtResource("2_0wfyh")
 centered = false
 
 [node name="Room2" type="Node2D" parent="." unique_id=2119375348 groups=["Room2"]]
+visible = false
 
 [node name="Background2" type="Sprite2D" parent="Room2" unique_id=1648781239]
 modulate = Color(0.34117648, 0, 0, 1)
@@ -63,6 +64,7 @@ texture = ExtResource("2_0wfyh")
 centered = false
 
 [node name="Room3" type="Node2D" parent="." unique_id=1439961641 groups=["Room3"]]
+visible = false
 
 [node name="Background3" type="Sprite2D" parent="Room3" unique_id=1105231400]
 modulate = Color(0.33984375, 0.33984375, 0.33984375, 1)
@@ -73,6 +75,7 @@ centered = false
 [node name="Persistent" type="Node2D" parent="." unique_id=1489811749]
 
 [node name="Keyboard" type="Node2D" parent="Persistent" unique_id=1468148469]
+unique_name_in_owner = true
 
 [node name="Intact" type="Node2D" parent="Persistent/Keyboard" unique_id=1238447018]
 
@@ -82,28 +85,36 @@ scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
 [node name="Keyboard2" type="Sprite2D" parent="Persistent/Keyboard/Intact" unique_id=803818024 groups=["Room2"]]
+visible = false
 position = Vector2(590.00006, 505)
 scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
 [node name="Keyboard3" type="Sprite2D" parent="Persistent/Keyboard/Intact" unique_id=847525554 groups=["Room3"]]
+visible = false
 position = Vector2(590.00006, 505)
 scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
 [node name="KeysRemoved" type="Node2D" parent="Persistent/Keyboard" unique_id=763422372]
+visible = false
 
 [node name="Keyboard1" type="Sprite2D" parent="Persistent/Keyboard/KeysRemoved" unique_id=714846851 groups=["Room1"]]
+modulate = Color(1, 0, 0.07666826, 1)
 position = Vector2(590.00006, 505)
 scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
 [node name="Keyboard2" type="Sprite2D" parent="Persistent/Keyboard/KeysRemoved" unique_id=247939108 groups=["Room2"]]
+visible = false
+modulate = Color(1, 0, 0.07666826, 1)
 position = Vector2(590.00006, 505)
 scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
 [node name="Keyboard3" type="Sprite2D" parent="Persistent/Keyboard/KeysRemoved" unique_id=1570607437 groups=["Room3"]]
+visible = false
+modulate = Color(1, 0, 0.07666826, 1)
 position = Vector2(590.00006, 505)
 scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
@@ -118,11 +129,13 @@ scale = Vector2(0.8359375, 1.359375)
 texture = ExtResource("2_0wfyh")
 
 [node name="Hand2" type="Sprite2D" parent="Persistent/PlayerHand" unique_id=1882028549 groups=["Room2"]]
+visible = false
 rotation = 0.48140147
 scale = Vector2(0.8359375, 1.359375)
 texture = ExtResource("2_0wfyh")
 
 [node name="Hand3" type="Sprite2D" parent="Persistent/PlayerHand" unique_id=1664778300 groups=["Room3"]]
+visible = false
 rotation = 0.48140147
 scale = Vector2(0.8359375, 1.359375)
 texture = ExtResource("2_0wfyh")
