@@ -109,6 +109,7 @@ scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
 [node name="PlayerHand" type="Node2D" parent="Persistent" unique_id=791479490]
+unique_name_in_owner = true
 position = Vector2(489.00003, 525.00006)
 
 [node name="Hand1" type="Sprite2D" parent="Persistent/PlayerHand" unique_id=787316157 groups=["Room1"]]
