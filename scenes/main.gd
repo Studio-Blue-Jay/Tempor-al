@@ -23,7 +23,7 @@ func _unhandled_input(event: InputEvent):
 		bad_input()
 
 func press_key():
-	$PlayerHand/AnimationPlayer.play("press_key")
+	%PlayerHand/AnimationPlayer.play("press_key")
 	# TODO: audio cue
 
 func bad_input():

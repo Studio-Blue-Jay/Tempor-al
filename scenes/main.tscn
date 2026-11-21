@@ -58,6 +58,7 @@ scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
 [node name="PlayerHand" type="Sprite2D" parent="." unique_id=1288104045]
+unique_name_in_owner = true
 position = Vector2(489.00003, 525.00006)
 rotation = 0.48140147
 scale = Vector2(0.8359375, 1.359375)
