@@ -15,6 +15,8 @@ func _unhandled_input(event: InputEvent):
 		if event.is_action_pressed("shift"):
 			if !input_paused: advance_dialogue()
 			press_key()
+		if event.is_action_pressed("ui_cancel"):
+			$Menu.open()
 		elif !event.is_action("shift") && !event.is_echo():
 			bad_input()
 	elif event is InputEventMouseButton && !event.is_echo():
@@ -36,7 +38,7 @@ func hand_of_god():
 func advance_dialogue():
 	input_paused = true
 	Events.start_text.emit(dialogue_module.get_next_dialogue_text())
-	
+
 func _dialogue_played():
 	input_paused = false
 
