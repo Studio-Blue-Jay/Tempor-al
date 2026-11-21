@@ -46,24 +46,87 @@ _data = {
 [node name="World" type="Node2D" unique_id=411623420]
 script = ExtResource("1_o5qli")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=985414563]
+[node name="Room1" type="Node2D" parent="." unique_id=2060270122 groups=["Room1"]]
+
+[node name="Background" type="Sprite2D" parent="Room1" unique_id=985414563]
 modulate = Color(0.33984375, 0.33984375, 0.33984375, 1)
 scale = Vector2(9.007812, 5.078125)
 texture = ExtResource("2_0wfyh")
 centered = false
 
-[node name="Keyboard" type="Sprite2D" parent="." unique_id=1990886011]
+[node name="Room2" type="Node2D" parent="." unique_id=2119375348 groups=["Room2"]]
+
+[node name="Background2" type="Sprite2D" parent="Room2" unique_id=1648781239]
+modulate = Color(0.34117648, 0, 0, 1)
+scale = Vector2(9.007812, 5.078125)
+texture = ExtResource("2_0wfyh")
+centered = false
+
+[node name="Room3" type="Node2D" parent="." unique_id=1439961641 groups=["Room3"]]
+
+[node name="Background3" type="Sprite2D" parent="Room3" unique_id=1105231400]
+modulate = Color(0.33984375, 0.33984375, 0.33984375, 1)
+scale = Vector2(9.007812, 5.078125)
+texture = ExtResource("2_0wfyh")
+centered = false
+
+[node name="Persistent" type="Node2D" parent="." unique_id=1489811749]
+
+[node name="Keyboard" type="Node2D" parent="Persistent" unique_id=1468148469]
+
+[node name="Intact" type="Node2D" parent="Persistent/Keyboard" unique_id=1238447018]
+
+[node name="Keyboard1" type="Sprite2D" parent="Persistent/Keyboard/Intact" unique_id=1990886011 groups=["Room1"]]
 position = Vector2(590.00006, 505)
 scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
-[node name="PlayerHand" type="Sprite2D" parent="." unique_id=1288104045]
+[node name="Keyboard2" type="Sprite2D" parent="Persistent/Keyboard/Intact" unique_id=803818024 groups=["Room2"]]
+position = Vector2(590.00006, 505)
+scale = Vector2(2.4453125, 0.78125)
+texture = ExtResource("2_0wfyh")
+
+[node name="Keyboard3" type="Sprite2D" parent="Persistent/Keyboard/Intact" unique_id=847525554 groups=["Room3"]]
+position = Vector2(590.00006, 505)
+scale = Vector2(2.4453125, 0.78125)
+texture = ExtResource("2_0wfyh")
+
+[node name="KeysRemoved" type="Node2D" parent="Persistent/Keyboard" unique_id=763422372]
+
+[node name="Keyboard1" type="Sprite2D" parent="Persistent/Keyboard/KeysRemoved" unique_id=714846851 groups=["Room1"]]
+position = Vector2(590.00006, 505)
+scale = Vector2(2.4453125, 0.78125)
+texture = ExtResource("2_0wfyh")
+
+[node name="Keyboard2" type="Sprite2D" parent="Persistent/Keyboard/KeysRemoved" unique_id=247939108 groups=["Room2"]]
+position = Vector2(590.00006, 505)
+scale = Vector2(2.4453125, 0.78125)
+texture = ExtResource("2_0wfyh")
+
+[node name="Keyboard3" type="Sprite2D" parent="Persistent/Keyboard/KeysRemoved" unique_id=1570607437 groups=["Room3"]]
+position = Vector2(590.00006, 505)
+scale = Vector2(2.4453125, 0.78125)
+texture = ExtResource("2_0wfyh")
+
+[node name="PlayerHand" type="Node2D" parent="Persistent" unique_id=791479490]
 position = Vector2(489.00003, 525.00006)
+
+[node name="Hand1" type="Sprite2D" parent="Persistent/PlayerHand" unique_id=787316157 groups=["Room1"]]
 rotation = 0.48140147
 scale = Vector2(0.8359375, 1.359375)
 texture = ExtResource("2_0wfyh")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerHand" unique_id=2014829511]
+[node name="Hand2" type="Sprite2D" parent="Persistent/PlayerHand" unique_id=1882028549 groups=["Room2"]]
+rotation = 0.48140147
+scale = Vector2(0.8359375, 1.359375)
+texture = ExtResource("2_0wfyh")
+
+[node name="Hand3" type="Sprite2D" parent="Persistent/PlayerHand" unique_id=1664778300 groups=["Room3"]]
+rotation = 0.48140147
+scale = Vector2(0.8359375, 1.359375)
+texture = ExtResource("2_0wfyh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Persistent/PlayerHand" unique_id=2014829511]
 libraries/ = SubResource("AnimationLibrary_tbgi4")
 
 [node name="CaptionPanel" parent="." unique_id=2106379492 instance=ExtResource("3_sugp2")]

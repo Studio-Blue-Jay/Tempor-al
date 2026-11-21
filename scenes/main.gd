@@ -3,10 +3,24 @@ extends Node2D
 var bad_inputs: int = 0
 @export var max_bad_inputs: int = 10 ## max incorrect key presses before hand of god triggers
 var input_paused: bool = false
+
 var dialogue_module = DialogueModule.new()
+var room_idx: int = 0
+var room_groups = [
+	"Room1",
+	"Room2",
+	"Room3",
+]
 
 func _ready() -> void:
 	Events.end_text.connect(_dialogue_played)
+
+	# set room 1 nodes visible, others invisible
+	for group in room_groups:
+		for node in get_tree().get_nodes_in_group(group):
+			node.set_visible(false)
+	for node in get_tree().get_nodes_in_group(room_groups[0]):
+		node.set_visible(true)
 
 func _unhandled_input(event: InputEvent):
 	# InputMap has "shift": Shift (latin equivalent)
@@ -33,6 +47,7 @@ func bad_input():
 		hand_of_god()
 
 func hand_of_god():
+	# TODO:
 	print_debug("hand of god triggered!")
 
 func advance_dialogue():
@@ -42,4 +57,17 @@ func advance_dialogue():
 func _dialogue_played():
 	input_paused = false
 
-# transition scene (change music)
+func next_room():
+	room_idx += 1
+	if room_idx >= room_groups.size():
+		return # TODO: end game
+	for node in get_tree().get_nodes_in_group(room_groups[room_idx - 1]):
+		if node.has_method("_on_room_exit"):
+			node._on_room_exit()
+		else:
+			node.set_visible(false)
+	for node in get_tree().get_nodes_in_group(room_groups[room_idx]):
+		if node.has_method("_on_room_enter"):
+			node._on_room_enter()
+		else:
+			node.set_visible(true)
