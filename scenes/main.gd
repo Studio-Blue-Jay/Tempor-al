@@ -15,11 +15,11 @@ func _unhandled_input(event: InputEvent):
 		if event.is_action_pressed("shift"):
 			if !input_paused: advance_dialogue()
 			press_key()
-		if event.is_action_pressed("ui_cancel"):
+		elif event.is_action_pressed("ui_cancel"):
 			$Menu.open()
-		elif !event.is_action("shift") && !event.is_echo():
+		elif event.is_pressed() && !event.is_echo():
 			bad_input()
-	elif event is InputEventMouseButton && !event.is_echo():
+	elif event is InputEventMouseButton && event.is_pressed() && !event.is_echo():
 		bad_input()
 
 func press_key():
