@@ -23,6 +23,10 @@ Events="*uid://csn5be6bmi7bp"
 
 window/stretch/mode="canvas_items"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/yard/plugin.cfg")
+
 [input]
 
 shift={

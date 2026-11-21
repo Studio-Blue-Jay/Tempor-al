@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ddbyhhg0c2ms0" path="res://scenes/main.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://dgyj6h8m0tb0f" path="res://icon.svg" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://7uoll2vfxakd" path="res://scenes/audio_simple.gd" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://3t1n4fcfnshk" path="res://scenes/caption_panel.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://dqmhtx13hebh" path="res://scenes/caption_panel.gd" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cf0wv6tqf1qkn" path="res://scenes/menu.tscn" id="5_tbgi4"]
@@ -45,6 +46,9 @@ _data = {
 
 [node name="World" type="Node2D" unique_id=411623420]
 script = ExtResource("1_o5qli")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1485005347]
+script = ExtResource("2_tbgi4")
 
 [node name="Room1" type="Node2D" parent="." unique_id=2060270122 groups=["Room1"]]
 
@@ -145,6 +149,7 @@ libraries/ = SubResource("AnimationLibrary_tbgi4")
 
 [node name="CaptionPanel" parent="." unique_id=2106379492 instance=ExtResource("3_sugp2")]
 script = ExtResource("4_jyhfs")
+textSpeed = 0.8
 
 [node name="Menu" parent="." unique_id=1496167500 instance=ExtResource("5_tbgi4")]
 visible = false

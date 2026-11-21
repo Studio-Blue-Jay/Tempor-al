@@ -60,7 +60,7 @@ _data = {
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=866281934]
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 109.0
+offset_bottom = 4132.0
 grow_horizontal = 2
 rotation = -0.05235988
 pivot_offset_ratio = Vector2(1, 0)
