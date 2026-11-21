@@ -1,11 +1,14 @@
 extends Node2D
 
 var bad_inputs: int = 0
-@export var max_bad_inputs: int = 10 ## max incorrect key presses before hand of god triggers
 var input_paused: bool = false
 var dialogue_module = DialogueModule.new()
 
+@export var max_bad_inputs: int = 10 ## max incorrect key presses before hand of god triggers
+@export var scene_id = 0
+
 func _ready() -> void:
+	dialogue_module.retrieve_lines_from_registry(scene_id)
 	Events.end_text.connect(_dialogue_played)
 
 func _unhandled_input(event: InputEvent):
@@ -35,7 +38,10 @@ func hand_of_god():
 
 func advance_dialogue():
 	input_paused = true
-	Events.start_text.emit(dialogue_module.get_next_dialogue_text())
+	Events.start_text.emit(dialogue_module.get_next_dialogue_text(), 
+							dialogue_module.get_next_dialogue_duration())
+	Events.start_audio.emit(dialogue_module.get_next_dialogue_audio())
+	dialogue_module.advance_dialogue()
 	
 func _dialogue_played():
 	input_paused = false

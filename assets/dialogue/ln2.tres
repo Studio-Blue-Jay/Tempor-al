@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://0l6w6dv3baa0"]
+
+[ext_resource type="AudioStream" uid="uid://cdu6mco1xr7ru" path="res://assets/audio/test-ogg.ogg" id="1_uk5so"]
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="2_nlrej"]
+
+[resource]
+script = ExtResource("2_nlrej")
+line_text = "Second line of text wahaa"
+audio_resource = ExtResource("1_uk5so")
+line_id = 1
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

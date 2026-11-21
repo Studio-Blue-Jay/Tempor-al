@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="Registry" format=3 uid="uid://dqchbsdi2hvwu"]
+
+[ext_resource type="Script" uid="uid://dqtv77mng5dyh" path="res://addons/yard/registry.gd" id="1_jytkm"]
+
+[resource]
+script = ExtResource("1_jytkm")
+_version = 2
+_scan_rulesets = Array[Dictionary]([{
+&"allowed_file_extensions": Array[String]([]),
+&"class_restrictions": Array[StringName]([&"DialogueLine"]),
+&"recursive_scan": false,
+&"scan_directories": Array[String]([]),
+&"scan_regex_exclude": "",
+&"scan_regex_include": ""
+}])
+_uids_to_string_ids = Dictionary[StringName, StringName]({
+&"uid://0l6w6dv3baa0": &"ln2",
+&"uid://bd2t23d82e4of": &"ln1",
+&"uid://cpqhkt2t5j5qy": &"ln2_2"
+})
+_string_ids_to_uids = Dictionary[StringName, StringName]({
+&"ln1": &"uid://bd2t23d82e4of",
+&"ln2": &"uid://0l6w6dv3baa0",
+&"ln2_2": &"uid://cpqhkt2t5j5qy"
+})
+_property_index = Dictionary[StringName, Dictionary]({
+&"line_id": {
+0: {
+&"ln1": true,
+&"ln2_2": true
+},
+1: {
+&"ln2": true
+}
+},
+&"scene_id": {
+0: {
+&"ln1": true,
+&"ln2": true
+},
+1: {
+&"ln2_2": true
+}
+}
+})
