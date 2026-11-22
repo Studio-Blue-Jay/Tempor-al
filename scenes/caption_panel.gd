@@ -12,5 +12,4 @@ func _on_start_text(text: String, duration: float) -> void:
 	%NarratorText.text = text
 	var tween = get_tree().create_tween()
 	tween.tween_property(%NarratorText, "visible_ratio", 1.0, duration * textSpeed)
-	await tween.finished
-	Events.end_text.emit()
+	tween.tween_callback(Events.end_text.emit)

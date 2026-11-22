@@ -4,25 +4,25 @@ var bad_inputs: int = 0
 var input_paused: bool = false
 var dialogue_module = DialogueModule.new()
 @export var max_bad_inputs: int = 10 ## max incorrect key presses before hand of god triggers
-@export var scene_id = 0
 
-var room_idx: int = 0
 var room_groups = [
 	"Room1",
 	"Room2",
 	"Room3",
 ]
+@export_range(0, 2) var scene_id: int = 0 ## must be < room_groups size
 var keys_removed: bool = false
 
 func _ready() -> void:
 	dialogue_module.retrieve_lines_from_registry(scene_id)
 	Events.end_text.connect(_dialogue_played)
+	Events.next_room.connect(_next_room)
 
 	# set room 1 nodes visible, others invisible
 	for group in room_groups:
 		for node in get_tree().get_nodes_in_group(group):
 			node.set_visible(false)
-	for node in get_tree().get_nodes_in_group(room_groups[0]):
+	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		node.set_visible(true)
 
 	# keyboard starting state is intact
@@ -63,24 +63,38 @@ func hand_of_god():
 
 func advance_dialogue():
 	input_paused = true
-	Events.start_text.emit(dialogue_module.get_next_dialogue_text(), 
+	tween_trigger_next_room(dialogue_module.get_next_dialogue_trigger())
+	Events.start_text.emit(dialogue_module.get_next_dialogue_text(),
 							dialogue_module.get_next_dialogue_duration())
 	Events.start_audio.emit(dialogue_module.get_next_dialogue_audio())
 	dialogue_module.advance_dialogue()
 
+func tween_trigger_next_room(trigger: DialogueLine.Trigger):
+	if trigger == DialogueLine.Trigger.NONE:
+		pass
+	else:
+		var tween = get_tree().create_tween()
+		if trigger == DialogueLine.Trigger.AFTER:
+			tween.tween_await(Events.end_text)
+		# else BEFORE
+		tween.tween_callback(Events.next_room.emit)
+
 func _dialogue_played():
 	input_paused = false
 
-func next_room():
-	room_idx += 1
-	if room_idx >= room_groups.size():
+func _next_room():
+	print_debug("next room")
+	scene_id += 1
+	if scene_id >= room_groups.size():
 		return # TODO: end game
-	for node in get_tree().get_nodes_in_group(room_groups[room_idx - 1]):
+	dialogue_module.empty_lines()
+	dialogue_module.retrieve_lines_from_registry(scene_id)
+	for node in get_tree().get_nodes_in_group(room_groups[scene_id - 1]):
 		if node.has_method("_on_room_exit"):
 			node._on_room_exit()
 		else:
 			node.set_visible(false)
-	for node in get_tree().get_nodes_in_group(room_groups[room_idx]):
+	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		if node.has_method("_on_room_enter"):
 			node._on_room_enter()
 		else:

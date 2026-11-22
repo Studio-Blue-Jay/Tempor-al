@@ -7,5 +7,6 @@
 script = ExtResource("2_nlrej")
 line_text = "Second line of text wahaa"
 audio_resource = ExtResource("1_uk5so")
+trigger = 1
 line_id = 1
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

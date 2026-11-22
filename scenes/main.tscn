@@ -71,7 +71,7 @@ centered = false
 visible = false
 
 [node name="Background3" type="Sprite2D" parent="Room3" unique_id=1105231400]
-modulate = Color(0.33984375, 0.33984375, 0.33984375, 1)
+modulate = Color(0, 0.5176471, 0, 1)
 scale = Vector2(9.007812, 5.078125)
 texture = ExtResource("2_0wfyh")
 centered = false
