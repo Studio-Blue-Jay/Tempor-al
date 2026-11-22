@@ -1,8 +1,14 @@
 extends Resource
 class_name DialogueLine
 
-@export var line_text: String = ""
+@export_multiline var line_text: String = ""
 @export var audio_resource: AudioStream = null
+enum Trigger {
+	NONE,
+	BEFORE,
+	AFTER,
+}
+@export var trigger: Trigger = Trigger.NONE
 @export var scene_id: int = 0
 @export var line_id: int = 0
 
