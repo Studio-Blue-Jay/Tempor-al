@@ -7,3 +7,5 @@ signal end_text()                         # callback event when UIs are done sho
 signal start_audio(clip: AudioStream)    # event to start associated audio players to play dialogue
 signal end_audio()                       # callback event when associated audio players are done play dialogue
 signal next_room()                       # event to trigger room transition
+signal start_room_change_anim()          # event to trigger room transition animation
+signal end_room_change_anim()            # event to trigger room transition animation

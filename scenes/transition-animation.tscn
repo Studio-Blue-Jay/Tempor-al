@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bctj3htisjpi1"]
+
+[ext_resource type="Script" uid="uid://dbg0sfdp8x88q" path="res://scenes/transition_animation.gd" id="1_kdkks"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rq8w5"]
+bg_color = Color(0.003921569, 0.003921569, 0.003921569, 1)
+corner_radius_top_left = 800
+corner_radius_top_right = 800
+corner_radius_bottom_right = 800
+corner_radius_bottom_left = 800
+corner_detail = 20
+
+[sub_resource type="Animation" id="Animation_mb8jr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kdkks"]
+resource_name = "grow_transition"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 3.01, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1400, 1400), Vector2(1400, 1400), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_i4277"]
+resource_name = "shrink_transition"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1400, 1400), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i4277"]
+_data = {
+&"RESET": SubResource("Animation_mb8jr"),
+&"grow_transition": SubResource("Animation_kdkks"),
+&"shrink_transition": SubResource("Animation_i4277")
+}
+
+[node name="TransitionAnimation" type="CanvasLayer" unique_id=145409278]
+script = ExtResource("1_kdkks")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1486688069]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 10.0
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=196585230]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="MarginContainer/CenterContainer" unique_id=1401465903]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer/CenterContainer/Control" unique_id=121822011]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rq8w5")
+
+[node name="TransitionPlayer" type="AnimationPlayer" parent="MarginContainer/CenterContainer/Control/Panel" unique_id=1515942524]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_i4277")

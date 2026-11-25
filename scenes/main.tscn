@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ddbyhhg0c2ms0" path="res://scenes/main.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://dgyj6h8m0tb0f" path="res://icon.svg" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://7uoll2vfxakd" path="res://scenes/audio_simple.gd" id="2_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bctj3htisjpi1" path="res://scenes/transition-animation.tscn" id="3_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://3t1n4fcfnshk" path="res://scenes/caption_panel.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://dqmhtx13hebh" path="res://scenes/caption_panel.gd" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cf0wv6tqf1qkn" path="res://scenes/menu.tscn" id="5_tbgi4"]
@@ -54,6 +55,7 @@ script = ExtResource("2_tbgi4")
 
 [node name="Background" type="Sprite2D" parent="Room1" unique_id=985414563]
 modulate = Color(0.33984375, 0.33984375, 0.33984375, 1)
+position = Vector2(7, 0)
 scale = Vector2(9.007812, 5.078125)
 texture = ExtResource("2_0wfyh")
 centered = false
@@ -152,4 +154,6 @@ script = ExtResource("4_jyhfs")
 textSpeed = 0.8
 
 [node name="Menu" parent="." unique_id=1496167500 instance=ExtResource("5_tbgi4")]
-visible = false
+layer = 2
+
+[node name="TransitionAnimation" parent="." unique_id=145409278 instance=ExtResource("3_o6xl0")]

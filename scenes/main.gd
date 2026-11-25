@@ -2,6 +2,7 @@ extends Node2D
 
 var bad_inputs: int = 0
 var input_paused: bool = false
+var transitioning_scenes: bool = false
 var dialogue_module = DialogueModule.new()
 @export var max_bad_inputs: int = 10 ## max incorrect key presses before hand of god triggers
 
@@ -34,7 +35,7 @@ func _unhandled_input(event: InputEvent):
 	#   triggers main player action
 	if event is InputEventKey:
 		if event.is_action_pressed("shift"):
-			if !input_paused: advance_dialogue()
+			if !input_paused and !transitioning_scenes: advance_dialogue()
 			press_key()
 		elif event.is_action_pressed("ui_cancel"):
 			$Menu.open()
@@ -63,12 +64,12 @@ func hand_of_god():
 
 func advance_dialogue():
 	input_paused = true
-	tween_trigger_next_room(dialogue_module.get_next_dialogue_trigger())
 	Events.start_text.emit(dialogue_module.get_next_dialogue_text(),
 							dialogue_module.get_next_dialogue_duration())
 	Events.start_audio.emit(dialogue_module.get_next_dialogue_audio())
+	tween_trigger_next_room(dialogue_module.get_next_dialogue_trigger())
 	dialogue_module.advance_dialogue()
-
+	
 func tween_trigger_next_room(trigger: DialogueLine.Trigger):
 	if trigger == DialogueLine.Trigger.NONE:
 		pass
@@ -81,9 +82,14 @@ func tween_trigger_next_room(trigger: DialogueLine.Trigger):
 
 func _dialogue_played():
 	input_paused = false
-
+	
 func _next_room():
+	transitioning_scenes = true
 	print_debug("next room")
+	
+	Events.start_room_change_anim.emit()
+	await get_tree().create_timer(2.0).timeout # wait for animation to cover screen
+	
 	scene_id += 1
 	if scene_id >= room_groups.size():
 		return # TODO: end game
@@ -99,3 +105,6 @@ func _next_room():
 			node._on_room_enter()
 		else:
 			node.set_visible(true)
+	
+	await get_tree().create_timer(3.0).timeout # wait for animation to cover screen
+	transitioning_scenes = false
