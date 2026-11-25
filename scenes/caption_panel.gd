@@ -1,7 +1,6 @@
 extends Node
 
 # handles showing text when new dialogue line is triggered
-# TODO: start_text should match the speed of the voice acted line
 @export var textSpeed : float = .9
 
 func _ready() -> void:
