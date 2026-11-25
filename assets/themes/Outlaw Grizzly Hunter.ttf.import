@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://c8lgsxfu2cn4q"
-path="res://.godot/imported/Outlaw Grizzly Hunter.ttf-250e124d706b9e7cb3278605b5555a90.fontdata"
+path="res://.godot/imported/Outlaw Grizzly Hunter.ttf-6a79e909dd0d970e0707706cbe606473.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/Outlaw Grizzly Hunter.ttf"
-dest_files=["res://.godot/imported/Outlaw Grizzly Hunter.ttf-250e124d706b9e7cb3278605b5555a90.fontdata"]
+source_file="res://assets/themes/Outlaw Grizzly Hunter.ttf"
+dest_files=["res://.godot/imported/Outlaw Grizzly Hunter.ttf-6a79e909dd0d970e0707706cbe606473.fontdata"]
 
 [params]
 

@@ -55,6 +55,7 @@ script = ExtResource("2_tbgi4")
 
 [node name="Background" type="Sprite2D" parent="Room1" unique_id=985414563]
 modulate = Color(0.33984375, 0.33984375, 0.33984375, 1)
+position = Vector2(7, 0)
 scale = Vector2(9.007812, 5.078125)
 texture = ExtResource("2_0wfyh")
 centered = false
@@ -153,6 +154,6 @@ script = ExtResource("4_jyhfs")
 textSpeed = 0.8
 
 [node name="Menu" parent="." unique_id=1496167500 instance=ExtResource("5_tbgi4")]
-visible = false
+layer = 2
 
 [node name="TransitionAnimation" parent="." unique_id=145409278 instance=ExtResource("3_o6xl0")]

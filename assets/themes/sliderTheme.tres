@@ -1,0 +1,17 @@
+[gd_resource type="Theme" format=3 uid="uid://cnu25yrydf2u"]
+
+[ext_resource type="StyleBox" uid="uid://crjv487nlswdv" path="res://assets/themes/grabber_area_sbox.tres" id="1_6rvsf"]
+[ext_resource type="StyleBox" uid="uid://be7r17ulj4xk3" path="res://assets/themes/grabber_highlight_sbox.tres" id="2_xxlgb"]
+[ext_resource type="StyleBox" uid="uid://dnrd2gjfkhumx" path="res://assets/themes/slider_sbox.tres" id="3_pyxum"]
+
+[sub_resource type="DPITexture" id="DPITexture_6rvsf"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\"/></svg>
+"
+
+[resource]
+HSlider/icons/grabber = SubResource("DPITexture_6rvsf")
+HSlider/icons/grabber_disabled = SubResource("DPITexture_6rvsf")
+HSlider/icons/tick = SubResource("DPITexture_6rvsf")
+HSlider/styles/grabber_area = ExtResource("1_6rvsf")
+HSlider/styles/grabber_area_highlight = ExtResource("2_xxlgb")
+HSlider/styles/slider = ExtResource("3_pyxum")
