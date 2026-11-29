@@ -125,6 +125,14 @@ position = Vector2(590.00006, 505)
 scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
+[node name="KeyLabel" type="Label" parent="Persistent/Keyboard" unique_id=1300047762]
+unique_name_in_owner = true
+offset_left = 497.0
+offset_top = 306.0
+offset_right = 537.0
+offset_bottom = 329.0
+theme_override_font_sizes/font_size = 48
+
 [node name="PlayerHand" type="Node2D" parent="Persistent" unique_id=791479490]
 unique_name_in_owner = true
 position = Vector2(489.00003, 525.00006)
@@ -155,5 +163,6 @@ textSpeed = 0.8
 
 [node name="Menu" parent="." unique_id=1496167500 instance=ExtResource("5_tbgi4")]
 layer = 2
+visible = false
 
 [node name="TransitionAnimation" parent="." unique_id=145409278 instance=ExtResource("3_o6xl0")]

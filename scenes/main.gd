@@ -14,8 +14,26 @@ var room_groups = [
 @export_range(0, 2) var scene_id: int = 0 ## must be < room_groups size
 var keys_removed: bool = false
 
+var input_event_queue: Array = ["shift"]
+var sequence_time
+@export var sequence_time_1: float = 120 ## time to complete input sequence, in seconds
+@export var sequence_length_1: int = 9 ## number of random keys to input before shift
+@export var sequence_time_2: float = 60 ## time to complete input sequence, in seconds
+@export var sequence_length_2: int = 12 ## number of random keys to input before shift
+@export var sequence_time_3: float = 30 ## time to complete input sequence, in seconds
+@export var sequence_length_3: int = 18 ## number of random keys to input before shift
+
+var test_seed = 0x6A3E0FF
+var rng = RandomNumberGenerator.new()
+var alphas = "QWERTYUIOPASDFGHJKLZXCVBNM"
+
+
 func _ready() -> void:
 	dialogue_module.retrieve_lines_from_registry(scene_id)
+	# TODO: this is only intended for testing! makes random sequences the same every run
+	rng.seed = test_seed
+	init_input_event_queue()
+
 	Events.end_text.connect(_dialogue_played)
 	Events.next_room.connect(_next_room)
 
@@ -34,8 +52,15 @@ func _unhandled_input(event: InputEvent):
 	# InputMap has "shift": Shift (latin equivalent)
 	#   triggers main player action
 	if event is InputEventKey:
-		if event.is_action_pressed("shift"):
-			if !input_paused and !transitioning_scenes: advance_dialogue()
+		if is_next_input_in_queue(event):
+			if !input_paused && !transitioning_scenes:
+				if input_event_queue.size() > 1:
+					input_event_queue.pop_back()
+					%KeyLabel.text = input_event_queue.back()
+				else:
+					print_debug("this is when shift got hit")
+					advance_dialogue()
+					%KeyLabel.text = ""
 			press_key()
 		elif event.is_action_pressed("ui_cancel"):
 			$Menu.open()
@@ -44,11 +69,39 @@ func _unhandled_input(event: InputEvent):
 	elif event is InputEventMouseButton && event.is_pressed() && !event.is_echo():
 		bad_input()
 
+func is_next_input_in_queue(event: InputEvent) -> bool:
+	# print_debug("keycode string: ", OS.get_keycode_string(event.keycode))
+	if event.is_action_pressed("shift") && OS.get_keycode_string(event.keycode) == "Shift":
+		return true
+	return event is InputEventKey && event.is_pressed() && !event.is_echo() \
+			&& OS.get_keycode_string(event.keycode) == input_event_queue.back()
+
+func init_input_event_queue():
+	while input_event_queue.size() > 1:
+		input_event_queue.pop_back()
+	var sequence_length = 0
+	match scene_id:
+		0:
+			sequence_time = sequence_time_1
+			sequence_length = sequence_length_1
+		1:
+			sequence_time = sequence_time_2
+			sequence_length = sequence_length_2
+		2:
+			sequence_time = sequence_time_3
+			sequence_length = sequence_length_3
+	for key in range(0, sequence_length):
+		var i = rng.randi_range(0, len(alphas) - 1)
+		input_event_queue.append(alphas[i])
+	# TODO: all spots with KeyLabel.text should use a prettier method to indicate which key to press
+	%KeyLabel.text = input_event_queue.back()
+
 func press_key():
 	%PlayerHand/AnimationPlayer.play("press_key")
 	# TODO: audio cue
 
 func bad_input():
+	press_key()
 	bad_inputs += 1
 	print_debug("bad input ", bad_inputs)
 	if bad_inputs > max_bad_inputs && !keys_removed:
@@ -69,7 +122,7 @@ func advance_dialogue():
 	Events.start_audio.emit(dialogue_module.get_next_dialogue_audio())
 	tween_trigger_next_room(dialogue_module.get_next_dialogue_trigger())
 	dialogue_module.advance_dialogue()
-	
+
 func tween_trigger_next_room(trigger: DialogueLine.Trigger):
 	if trigger == DialogueLine.Trigger.NONE:
 		pass
@@ -81,15 +134,16 @@ func tween_trigger_next_room(trigger: DialogueLine.Trigger):
 		tween.tween_callback(Events.next_room.emit)
 
 func _dialogue_played():
+	init_input_event_queue()
 	input_paused = false
-	
+
 func _next_room():
 	transitioning_scenes = true
 	print_debug("next room")
-	
+
 	Events.start_room_change_anim.emit()
 	await get_tree().create_timer(2.0).timeout # wait for animation to cover screen
-	
+
 	scene_id += 1
 	if scene_id >= room_groups.size():
 		return # TODO: end game
@@ -105,6 +159,8 @@ func _next_room():
 			node._on_room_enter()
 		else:
 			node.set_visible(true)
-	
+
+	init_input_event_queue()
+
 	await get_tree().create_timer(3.0).timeout # wait for animation to cover screen
 	transitioning_scenes = false
