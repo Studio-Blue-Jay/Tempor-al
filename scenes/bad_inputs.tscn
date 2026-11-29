@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://dmamcy1wsrlro"]
+
+[ext_resource type="Script" uid="uid://btox7mgw58jio" path="res://scenes/bad_inputs.gd" id="1_c4tki"]
+[ext_resource type="Theme" uid="uid://dw1r5r183ry3i" path="res://assets/themes/fontTheme1.tres" id="2_o26hu"]
+
+[sub_resource type="Animation" id="Animation_yc10j"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pm3ni"]
+resource_name = "blink"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.21176471), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jscy8"]
+resource_name = "pulse"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(2, 2), Vector2(0, 0), Vector2(2, 2), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y6deb"]
+_data = {
+&"RESET": SubResource("Animation_yc10j"),
+&"blink": SubResource("Animation_pm3ni"),
+&"pulse": SubResource("Animation_jscy8")
+}
+
+[node name="BadInputs" type="Node2D" unique_id=2067791451]
+script = ExtResource("1_c4tki")
+
+[node name="BadInput1" type="Label" parent="." unique_id=234898589]
+offset_right = 14.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+theme = ExtResource("2_o26hu")
+theme_override_colors/font_color = Color(0.22352941, 0.4392157, 0.8901961, 1)
+text = "O"
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BadInput1" unique_id=874761298]
+libraries/ = SubResource("AnimationLibrary_y6deb")
+
+[node name="BadInput2" type="Label" parent="." unique_id=327164857]
+offset_left = 23.0
+offset_right = 37.0
+offset_bottom = 23.0
+offset_transform_enabled = true
+theme = ExtResource("2_o26hu")
+theme_override_colors/font_color = Color(0.22352941, 0.4392157, 0.8901961, 1)
+text = "O"
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BadInput2" unique_id=1173616730]
+libraries/ = SubResource("AnimationLibrary_y6deb")

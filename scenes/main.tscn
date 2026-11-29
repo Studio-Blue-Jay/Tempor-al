@@ -17,6 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://cbstxkv3dqwlg" path="res://assets/sprites/hand_point_alien.png" id="10_gqmmt"]
 [ext_resource type="Texture2D" uid="uid://b0oe83rgko001" path="res://assets/sprites/hand_press_witch.png" id="12_yc10j"]
 [ext_resource type="Texture2D" uid="uid://dctwqg6qhompc" path="res://assets/sprites/hand_press_alien.png" id="13_jscy8"]
+[ext_resource type="Script" uid="uid://bj1bkyxpqr527" path="res://scenes/death_timer.gd" id="15_yc10j"]
+[ext_resource type="PackedScene" uid="uid://dmamcy1wsrlro" path="res://scenes/bad_inputs.tscn" id="16_jscy8"]
+[ext_resource type="PackedScene" uid="uid://d1gud0iu832kc" path="res://scenes/victory.tscn" id="17_0ld40"]
+[ext_resource type="PackedScene" uid="uid://bpa456sscevpw" path="res://scenes/game_over.tscn" id="17_dp3eg"]
+[ext_resource type="Theme" uid="uid://dw1r5r183ry3i" path="res://assets/themes/fontTheme1.tres" id="20_gqmmt"]
 
 [sub_resource type="Animation" id="Animation_sugp2"]
 resource_name = "RESET"
@@ -127,8 +132,101 @@ _data = {
 &"press_key": SubResource("Animation_jyhfs")
 }
 
+[sub_resource type="Animation" id="Animation_yc10j"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_pm3ni"]
+resource_name = "blink"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.21176471), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jscy8"]
+resource_name = "pulse"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:offset_transform_position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(3, 3), Vector2(0, 0), Vector2(3, 3), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y6deb"]
+_data = {
+&"RESET": SubResource("Animation_yc10j"),
+&"blink": SubResource("Animation_pm3ni"),
+&"pulse": SubResource("Animation_jscy8")
+}
+
 [node name="World" type="Node2D" unique_id=411623420]
 script = ExtResource("1_o5qli")
+sequence_length_1 = 0
+sequence_length_2 = 2
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1485005347]
 script = ExtResource("2_tbgi4")
@@ -278,9 +376,35 @@ texture = ExtResource("13_jscy8")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Persistent/PlayerHand" unique_id=2014829511]
 libraries/ = SubResource("AnimationLibrary_tbgi4")
 
+[node name="DeathTimer" type="Label" parent="Persistent" unique_id=100544640]
+unique_name_in_owner = true
+offset_left = 25.0
+offset_top = 247.0
+offset_right = 115.0
+offset_bottom = 283.0
+offset_transform_enabled = true
+theme = ExtResource("20_gqmmt")
+theme_override_colors/font_shadow_color = Color(0.8901961, 0.22745098, 0.21568628, 0.88235295)
+theme_override_colors/font_outline_color = Color(0.56078434, 0.09411765, 0.03529412, 1)
+theme_override_font_sizes/font_size = 24
+text = "0:00"
+script = ExtResource("15_yc10j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Persistent/DeathTimer" unique_id=826926286]
+libraries/ = SubResource("AnimationLibrary_y6deb")
+
+[node name="BadInputs" parent="Persistent" unique_id=2067791451 instance=ExtResource("16_jscy8")]
+position = Vector2(119, 246)
+
 [node name="CaptionPanel" parent="." unique_id=2106379492 instance=ExtResource("3_sugp2")]
 script = ExtResource("4_jyhfs")
 textSpeed = 0.8
+
+[node name="GameOver" parent="." unique_id=1351605402 instance=ExtResource("17_dp3eg")]
+visible = false
+
+[node name="Victory" parent="." unique_id=1502750381 instance=ExtResource("17_0ld40")]
+visible = false
 
 [node name="Menu" parent="." unique_id=1496167500 instance=ExtResource("5_tbgi4")]
 layer = 2

@@ -13,9 +13,7 @@ func _ready():
 func _input(event: InputEvent):
 	if event.is_action_pressed("ui_cancel"):
 		close()
-		$/root.set_input_as_handled() # input won't propagate to main
-	if event.is_action_pressed("shift"):
-		$/root.set_input_as_handled() # input won't propagate to main
+	$/root.set_input_as_handled() # input won't propagate to main
 
 func _on_master_vol_drag_ended(value_changed: bool) -> void:
 	if !value_changed: pass

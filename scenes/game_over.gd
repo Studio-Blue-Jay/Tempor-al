@@ -1,0 +1,23 @@
+extends CanvasLayer
+
+
+func _ready():
+	close()
+	Events.mid_room_change.connect(close)
+
+func _input(event: InputEvent):
+	if $/root/World.transitioning_scenes: return
+	if event is InputEventKey:
+		Events.next_room.emit()
+	$/root.set_input_as_handled() # input won't propagate to main
+
+
+func open():
+	set_visible(true)
+	set_process_input(true)
+	print_debug("game over")
+
+func close():
+	set_visible(false)
+	set_process_input(false)
+	print_debug("trying again")

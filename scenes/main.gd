@@ -1,10 +1,9 @@
 extends Node2D
 
-var bad_inputs: int = 0
 var input_paused: bool = false
 var transitioning_scenes: bool = false
 var dialogue_module = DialogueModule.new()
-@export var max_bad_inputs: int = 10 ## max incorrect key presses before hand of god triggers
+@export var max_bad_inputs: int = 2 ## max incorrect key presses before game over, counter resets per sequence
 
 var room_groups = [
 	"Room1",
@@ -12,7 +11,6 @@ var room_groups = [
 	"Room3",
 ]
 @export_range(0, 2) var scene_id: int = 0 ## must be < room_groups size
-var keys_removed: bool = false
 
 var input_event_queue: Array = ["shift"]
 var sequence_time
@@ -58,6 +56,7 @@ var key_positions: PackedVector2Array = [
 	Vector2(410, 490), # M
 	Vector2(111, 490), # L_SHIFT
 	Vector2(602, 490), # R_SHIFT
+	# TODO: add mouse buttons and additional keys
 ]
 @onready var left_shift_index = len(key_positions) - 2
 @onready var right_shift_index = len(key_positions) - 1
@@ -71,6 +70,8 @@ func _ready() -> void:
 
 	Events.end_text.connect(_dialogue_played)
 	Events.next_room.connect(_next_room)
+	Events.game_over.connect(_game_over)
+	Events.victory.connect(_victory)
 
 	# set room 1 nodes visible, others invisible
 	for group in room_groups:
@@ -79,30 +80,29 @@ func _ready() -> void:
 	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		node.set_visible(true)
 
-	# keyboard starting state is intact
-	%Keyboard/Intact.set_visible(!keys_removed)
-	%Keyboard/KeysRemoved.set_visible(keys_removed)
-
 func _unhandled_input(event: InputEvent):
 	# InputMap has "shift": Shift (latin equivalent)
 	#   triggers main player action
+	if input_paused || transitioning_scenes: return
 	if event is InputEventKey:
 		if is_next_input_in_queue(event):
-			if !input_paused && !transitioning_scenes:
-				if input_event_queue.size() > 1:
-					input_event_queue.pop_back()
-					%KeyLabel.text = input_event_queue.back()
-				else:
-					# we know input was (correct) shift in this branch
-					advance_dialogue()
-					%KeyLabel.text = ""
-				press_key(get_key_index(event))
+			if input_event_queue.size() > 1:
+				input_event_queue.pop_back()
+				%KeyLabel.text = input_event_queue.back()
+			else:
+				# we know input was (correct) shift in this branch
+				advance_dialogue()
+				%KeyLabel.text = ""
+			press_key(get_key_index(event))
 		elif event.is_action_pressed("ui_cancel"):
 			$Menu.open()
 		elif event.is_pressed() && !event.is_echo():
-			bad_input(get_key_index(event))
+			Events.bad_input.emit()
+			press_key(get_key_index(event))
 	elif event is InputEventMouseButton && event.is_pressed() && !event.is_echo():
-		bad_input(-1)
+		Events.bad_input.emit()
+		press_key(-1)
+
 
 func is_next_input_in_queue(event: InputEvent) -> bool:
 	# print_debug("keycode string: ", OS.get_keycode_string(event.keycode))
@@ -137,6 +137,7 @@ func init_input_event_queue():
 		input_event_queue.append(alphas[i])
 	# TODO: all spots with KeyLabel.text should use a prettier method to indicate which key to press
 	%KeyLabel.text = input_event_queue.back()
+	%DeathTimer.start(sequence_time)
 
 func press_key(key_index: int):
 	%PlayerHand/AnimationPlayer.stop()
@@ -157,21 +158,6 @@ func press_key(key_index: int):
 	press_key_tween.tween_interval(hold_duration)
 	press_key_tween.tween_property(%PlayerHand/Pointer, "position", pointer_pos, from_key_duration)
 
-func bad_input(key_index: int):
-	press_key(key_index)
-	bad_inputs += 1
-	print_debug("bad input ", bad_inputs)
-	if bad_inputs > max_bad_inputs && !keys_removed:
-		hand_of_god()
-
-func hand_of_god():
-	# TODO:
-	print_debug("hand of god triggered!")
-	# update keyboard state, (non-shift-) keys removed
-	keys_removed = true
-	%Keyboard/Intact.set_visible(!keys_removed)
-	%Keyboard/KeysRemoved.set_visible(keys_removed)
-
 func advance_dialogue():
 	input_paused = true
 	Events.start_text.emit(dialogue_module.get_next_dialogue_text(),
@@ -190,20 +176,24 @@ func tween_trigger_next_room(trigger: DialogueLine.Trigger):
 		# else BEFORE
 		tween.tween_callback(Events.next_room.emit)
 
+
 func _dialogue_played():
 	init_input_event_queue()
 	input_paused = false
 
 func _next_room():
 	transitioning_scenes = true
-	print_debug("next room")
+	%DeathTimer.pause()
+	%KeyLabel.set_visible(false)
+	# print_debug("next room")
 
-	Events.start_room_change_anim.emit()
-	await get_tree().create_timer(2.0).timeout # wait for animation to cover screen
+	Events.start_room_change.emit()
+	await Events.mid_room_change
 
 	scene_id += 1
 	if scene_id >= room_groups.size():
-		return # TODO: end game
+		Events.victory.emit()
+		return
 	dialogue_module.empty_lines()
 	dialogue_module.retrieve_lines_from_registry(scene_id)
 	for node in get_tree().get_nodes_in_group(room_groups[scene_id - 1]):
@@ -219,5 +209,31 @@ func _next_room():
 
 	init_input_event_queue()
 
-	await get_tree().create_timer(3.0).timeout # wait for animation to cover screen
+	await Events.end_room_change
+	%DeathTimer.resume()
+	%KeyLabel.set_visible(true)
+	transitioning_scenes = false
+
+func _game_over():
+	transitioning_scenes = true
+
+	Events.start_room_change.emit()
+	await Events.mid_room_change
+
+	$GameOver.open()
+	scene_id = -1
+
+	await Events.end_room_change
+	transitioning_scenes = false
+
+func _victory():
+	transitioning_scenes = true
+
+	Events.start_room_change.emit()
+	await Events.mid_room_change
+
+	$Victory.open()
+	scene_id = -1
+
+	await Events.end_room_change
 	transitioning_scenes = false
