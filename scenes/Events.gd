@@ -7,5 +7,9 @@ signal end_text()                         # callback event when UIs are done sho
 signal start_audio(clip: AudioStream)    # event to start associated audio players to play dialogue
 signal end_audio()                       # callback event when associated audio players are done play dialogue
 signal next_room()                       # event to trigger room transition
-signal start_room_change_anim()          # event to trigger room transition animation
-signal end_room_change_anim()            # event to trigger room transition animation
+signal start_room_change()               # emit when room transition animation begins
+signal mid_room_change()                 # emit when screen is covered
+signal end_room_change()                 # emit when screen is uncovered
+signal bad_input()                       # emit on invalid key or mouse button
+signal game_over()                       # fail end state
+signal victory()                         # successful end state

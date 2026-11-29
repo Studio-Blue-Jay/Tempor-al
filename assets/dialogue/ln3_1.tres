@@ -7,5 +7,6 @@
 script = ExtResource("1_3qe6u")
 line_text = "first line for third scene!"
 audio_resource = ExtResource("1_x2bck")
+trigger = 2
 scene_id = 2
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"
