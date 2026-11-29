@@ -3,10 +3,20 @@
 [ext_resource type="Script" uid="uid://ddbyhhg0c2ms0" path="res://scenes/main.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://dgyj6h8m0tb0f" path="res://icon.svg" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://7uoll2vfxakd" path="res://scenes/audio_simple.gd" id="2_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://mxqjiewe1rj1" path="res://assets/sprites/PLACEHOLDER_bg_1.png" id="3_muem4"]
 [ext_resource type="PackedScene" uid="uid://bctj3htisjpi1" path="res://scenes/transition-animation.tscn" id="3_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://3t1n4fcfnshk" path="res://scenes/caption_panel.tscn" id="3_sugp2"]
+[ext_resource type="Texture2D" uid="uid://chydo03y53ld7" path="res://assets/sprites/hand_idle_human.png" id="4_choun"]
 [ext_resource type="Script" uid="uid://dqmhtx13hebh" path="res://scenes/caption_panel.gd" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://6kdfsbfcgf5i" path="res://assets/sprites/hand_idle_witch.png" id="5_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://cf0wv6tqf1qkn" path="res://scenes/menu.tscn" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://cnfrksj6gvpjo" path="res://assets/sprites/hand_point_human.png" id="5_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://ds6e8cyrd4n53" path="res://assets/sprites/hand_press_human.png" id="6_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://bjd3rbyeg44q1" path="res://assets/sprites/hand_idle_alien.png" id="7_dp3eg"]
+[ext_resource type="Texture2D" uid="uid://dhexxb27jxhid" path="res://assets/sprites/hand_point_witch.png" id="9_0ld40"]
+[ext_resource type="Texture2D" uid="uid://cbstxkv3dqwlg" path="res://assets/sprites/hand_point_alien.png" id="10_gqmmt"]
+[ext_resource type="Texture2D" uid="uid://b0oe83rgko001" path="res://assets/sprites/hand_press_witch.png" id="12_yc10j"]
+[ext_resource type="Texture2D" uid="uid://dctwqg6qhompc" path="res://assets/sprites/hand_press_alien.png" id="13_jscy8"]
 
 [sub_resource type="Animation" id="Animation_sugp2"]
 resource_name = "RESET"
@@ -20,12 +30,48 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(489.00003, 525.00006)]
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pointer/Idle:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pointer/Point:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pointer/Press:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_jyhfs"]
 resource_name = "press_key"
-length = 0.16666667
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -33,10 +79,46 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.16666667),
+"times": PackedFloat32Array(0.13333334, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(489.00003, 525.00006), Vector2(489, 550), Vector2(489.00003, 525.00006)]
+"values": [Vector2(0, 0), Vector2(-10, 15), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pointer/Idle:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pointer/Point:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666666, 0.3, 0.39999998),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pointer/Press:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.06666666, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tbgi4"]
@@ -54,10 +136,9 @@ script = ExtResource("2_tbgi4")
 [node name="Room1" type="Node2D" parent="." unique_id=2060270122 groups=["Room1"]]
 
 [node name="Background" type="Sprite2D" parent="Room1" unique_id=985414563]
-modulate = Color(0.33984375, 0.33984375, 0.33984375, 1)
-position = Vector2(7, 0)
-scale = Vector2(9.007812, 5.078125)
-texture = ExtResource("2_0wfyh")
+modulate = Color(0.19766475, 0.28539488, 0.4609375, 1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_muem4")
 centered = false
 
 [node name="Room2" type="Node2D" parent="." unique_id=2119375348 groups=["Room2"]]
@@ -82,12 +163,14 @@ centered = false
 
 [node name="Keyboard" type="Node2D" parent="Persistent" unique_id=1468148469]
 unique_name_in_owner = true
+visible = false
 
 [node name="Intact" type="Node2D" parent="Persistent/Keyboard" unique_id=1238447018]
+visible = false
 
 [node name="Keyboard1" type="Sprite2D" parent="Persistent/Keyboard/Intact" unique_id=1990886011 groups=["Room1"]]
-position = Vector2(590.00006, 505)
-scale = Vector2(2.4453125, 0.78125)
+position = Vector2(475.25006, 473.00003)
+scale = Vector2(6.886719, 2.640625)
 texture = ExtResource("2_0wfyh")
 
 [node name="Keyboard2" type="Sprite2D" parent="Persistent/Keyboard/Intact" unique_id=803818024 groups=["Room2"]]
@@ -125,34 +208,72 @@ position = Vector2(590.00006, 505)
 scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
-[node name="KeyLabel" type="Label" parent="Persistent/Keyboard" unique_id=1300047762]
+[node name="KeyLabel" type="Label" parent="Persistent" unique_id=1300047762]
 unique_name_in_owner = true
 offset_left = 497.0
 offset_top = 306.0
 offset_right = 537.0
-offset_bottom = 329.0
+offset_bottom = 373.0
 theme_override_font_sizes/font_size = 48
 
 [node name="PlayerHand" type="Node2D" parent="Persistent" unique_id=791479490]
 unique_name_in_owner = true
-position = Vector2(489.00003, 525.00006)
 
-[node name="Hand1" type="Sprite2D" parent="Persistent/PlayerHand" unique_id=787316157 groups=["Room1"]]
-rotation = 0.48140147
-scale = Vector2(0.8359375, 1.359375)
-texture = ExtResource("2_0wfyh")
+[node name="Pointer" type="Node2D" parent="Persistent/PlayerHand" unique_id=1512091112]
+position = Vector2(905, 306)
 
-[node name="Hand2" type="Sprite2D" parent="Persistent/PlayerHand" unique_id=1882028549 groups=["Room2"]]
+[node name="Idle" type="Node2D" parent="Persistent/PlayerHand/Pointer" unique_id=1502357131]
+scale = Vector2(0.6, 0.6)
+
+[node name="Human" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Idle" unique_id=787316157 groups=["Room1"]]
+position = Vector2(124.99995, 588.3332)
+texture = ExtResource("4_choun")
+
+[node name="Witch" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Idle" unique_id=1882028549 groups=["Room2"]]
 visible = false
-rotation = 0.48140147
-scale = Vector2(0.8359375, 1.359375)
-texture = ExtResource("2_0wfyh")
+position = Vector2(126.666565, 591.3332)
+texture = ExtResource("5_eb6dy")
 
-[node name="Hand3" type="Sprite2D" parent="Persistent/PlayerHand" unique_id=1664778300 groups=["Room3"]]
+[node name="Alien" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Idle" unique_id=1664778300 groups=["Room3"]]
 visible = false
-rotation = 0.48140147
-scale = Vector2(0.8359375, 1.359375)
-texture = ExtResource("2_0wfyh")
+position = Vector2(119.999886, 532.9999)
+texture = ExtResource("7_dp3eg")
+
+[node name="Point" type="Node2D" parent="Persistent/PlayerHand/Pointer" unique_id=1185372946]
+visible = false
+scale = Vector2(0.6, 0.6)
+
+[node name="Human" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Point" unique_id=116790360 groups=["Room1"]]
+position = Vector2(101.666664, 605)
+texture = ExtResource("5_ya4ey")
+
+[node name="Witch" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Point" unique_id=173891559 groups=["Room2"]]
+visible = false
+position = Vector2(104.99989, 609.6665)
+texture = ExtResource("9_0ld40")
+
+[node name="Alien" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Point" unique_id=368007800 groups=["Room3"]]
+visible = false
+position = Vector2(111.666565, 534.6665)
+texture = ExtResource("10_gqmmt")
+
+[node name="Press" type="Node2D" parent="Persistent/PlayerHand/Pointer" unique_id=306908629]
+visible = false
+scale = Vector2(0.6, 0.6)
+
+[node name="Human" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Press" unique_id=51032970 groups=["Room1"]]
+position = Vector2(76.66667, 663.3333)
+texture = ExtResource("6_eb6dy")
+
+[node name="Witch" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Press" unique_id=2089980899 groups=["Room2"]]
+visible = false
+position = Vector2(78.33323, 662.9999)
+texture = ExtResource("12_yc10j")
+
+[node name="Alien" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Press" unique_id=1194203424 groups=["Room3"]]
+visible = false
+position = Vector2(96.666565, 567.9999)
+texture = ExtResource("13_jscy8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Persistent/PlayerHand" unique_id=2014829511]
 libraries/ = SubResource("AnimationLibrary_tbgi4")
