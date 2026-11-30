@@ -3,16 +3,20 @@
 [ext_resource type="Script" uid="uid://ddbyhhg0c2ms0" path="res://scenes/main.gd" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://dgyj6h8m0tb0f" path="res://icon.svg" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://7uoll2vfxakd" path="res://scenes/audio_simple.gd" id="2_tbgi4"]
-[ext_resource type="Texture2D" uid="uid://mxqjiewe1rj1" path="res://assets/sprites/PLACEHOLDER_bg_1.png" id="3_muem4"]
 [ext_resource type="PackedScene" uid="uid://bctj3htisjpi1" path="res://scenes/transition-animation.tscn" id="3_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://3t1n4fcfnshk" path="res://scenes/caption_panel.tscn" id="3_sugp2"]
+[ext_resource type="Texture2D" uid="uid://dxr7ap37ap23y" path="res://assets/sprites/bg_past.png" id="3_y6deb"]
 [ext_resource type="Texture2D" uid="uid://chydo03y53ld7" path="res://assets/sprites/hand_idle_human.png" id="4_choun"]
 [ext_resource type="Script" uid="uid://dqmhtx13hebh" path="res://scenes/caption_panel.gd" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://c8mht8nkovl65" path="res://assets/sprites/bg_present.png" id="4_og1vs"]
+[ext_resource type="Texture2D" uid="uid://cl61c7dpg2fgb" path="res://assets/sprites/bg_future.png" id="5_2wyq8"]
 [ext_resource type="Texture2D" uid="uid://6kdfsbfcgf5i" path="res://assets/sprites/hand_idle_witch.png" id="5_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://cf0wv6tqf1qkn" path="res://scenes/menu.tscn" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://cnfrksj6gvpjo" path="res://assets/sprites/hand_point_human.png" id="5_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://ds6e8cyrd4n53" path="res://assets/sprites/hand_press_human.png" id="6_eb6dy"]
+[ext_resource type="Script" uid="uid://dbbpgf0md6ema" path="res://scenes/key_label.gd" id="7_2wyq8"]
 [ext_resource type="Texture2D" uid="uid://bjd3rbyeg44q1" path="res://assets/sprites/hand_idle_alien.png" id="7_dp3eg"]
+[ext_resource type="Script" uid="uid://cd7381n6vphrw" path="res://scenes/pointer.gd" id="7_og1vs"]
 [ext_resource type="Texture2D" uid="uid://dhexxb27jxhid" path="res://assets/sprites/hand_point_witch.png" id="9_0ld40"]
 [ext_resource type="Texture2D" uid="uid://cbstxkv3dqwlg" path="res://assets/sprites/hand_point_alien.png" id="10_gqmmt"]
 [ext_resource type="Texture2D" uid="uid://b0oe83rgko001" path="res://assets/sprites/hand_press_witch.png" id="12_yc10j"]
@@ -227,34 +231,32 @@ _data = {
 script = ExtResource("1_o5qli")
 sequence_length_1 = 0
 sequence_length_2 = 2
+sequence_length_3 = 2
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1485005347]
 script = ExtResource("2_tbgi4")
 
 [node name="Room1" type="Node2D" parent="." unique_id=2060270122 groups=["Room1"]]
+visible = false
 
-[node name="Background" type="Sprite2D" parent="Room1" unique_id=985414563]
-modulate = Color(0.19766475, 0.28539488, 0.4609375, 1)
+[node name="BackgroundPast" type="Sprite2D" parent="Room1" unique_id=985414563]
 scale = Vector2(0.3, 0.3)
-texture = ExtResource("3_muem4")
+texture = ExtResource("3_y6deb")
 centered = false
 
 [node name="Room2" type="Node2D" parent="." unique_id=2119375348 groups=["Room2"]]
 visible = false
 
-[node name="Background2" type="Sprite2D" parent="Room2" unique_id=1648781239]
-modulate = Color(0.34117648, 0, 0, 1)
-scale = Vector2(9.007812, 5.078125)
-texture = ExtResource("2_0wfyh")
+[node name="BackgroundPresent" type="Sprite2D" parent="Room2" unique_id=1648781239]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_og1vs")
 centered = false
 
 [node name="Room3" type="Node2D" parent="." unique_id=1439961641 groups=["Room3"]]
-visible = false
 
-[node name="Background3" type="Sprite2D" parent="Room3" unique_id=1105231400]
-modulate = Color(0, 0.5176471, 0, 1)
-scale = Vector2(9.007812, 5.078125)
-texture = ExtResource("2_0wfyh")
+[node name="BackgroundFuture" type="Sprite2D" parent="Room3" unique_id=1105231400]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_2wyq8")
 centered = false
 
 [node name="Persistent" type="Node2D" parent="." unique_id=1489811749]
@@ -306,31 +308,63 @@ position = Vector2(590.00006, 505)
 scale = Vector2(2.4453125, 0.78125)
 texture = ExtResource("2_0wfyh")
 
-[node name="KeyLabel" type="Label" parent="Persistent" unique_id=1300047762]
+[node name="KeyLabel" type="Node2D" parent="Persistent" unique_id=270459193]
 unique_name_in_owner = true
-offset_left = 497.0
-offset_top = 306.0
-offset_right = 537.0
-offset_bottom = 373.0
+script = ExtResource("7_2wyq8")
+
+[node name="Room1" type="Label" parent="Persistent/KeyLabel" unique_id=1300047762 groups=["Room1"]]
+offset_left = 677.0
+offset_top = 76.0
+offset_right = 717.0
+offset_bottom = 143.0
+theme = ExtResource("20_gqmmt")
+theme_override_font_sizes/font_size = 48
+
+[node name="Room2" type="Label" parent="Persistent/KeyLabel" unique_id=693274549 groups=["Room2"]]
+offset_left = 543.0
+offset_top = 193.0
+offset_right = 583.0
+offset_bottom = 260.0
+theme = ExtResource("20_gqmmt")
+theme_override_font_sizes/font_size = 48
+
+[node name="Room3" type="Label" parent="Persistent/KeyLabel" unique_id=1129666182 groups=["Room3"]]
+offset_left = 260.0
+offset_top = 31.0
+offset_right = 300.0
+offset_bottom = 98.0
+theme = ExtResource("20_gqmmt")
 theme_override_font_sizes/font_size = 48
 
 [node name="PlayerHand" type="Node2D" parent="Persistent" unique_id=791479490]
 unique_name_in_owner = true
 
+[node name="Room1Position" type="Marker2D" parent="Persistent/PlayerHand" unique_id=1808336392]
+position = Vector2(955, 374)
+
+[node name="Room2Position" type="Marker2D" parent="Persistent/PlayerHand" unique_id=223976539]
+position = Vector2(809, 432)
+
+[node name="Room3Position" type="Marker2D" parent="Persistent/PlayerHand" unique_id=611714953]
+position = Vector2(452, 481)
+
 [node name="Pointer" type="Node2D" parent="Persistent/PlayerHand" unique_id=1512091112]
-position = Vector2(905, 306)
+position = Vector2(955, 374)
+script = ExtResource("7_og1vs")
+positions = PackedVector2Array(955, 374, 809, 432, 452, 481)
 
 [node name="Idle" type="Node2D" parent="Persistent/PlayerHand/Pointer" unique_id=1502357131]
 scale = Vector2(0.6, 0.6)
 
-[node name="Human" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Idle" unique_id=787316157 groups=["Room1"]]
-position = Vector2(124.99995, 588.3332)
-texture = ExtResource("4_choun")
-
-[node name="Witch" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Idle" unique_id=1882028549 groups=["Room2"]]
+[node name="Witch" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Idle" unique_id=1882028549 groups=["Room1"]]
 visible = false
 position = Vector2(126.666565, 591.3332)
 texture = ExtResource("5_eb6dy")
+
+[node name="Human" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Idle" unique_id=787316157 groups=["Room2"]]
+visible = false
+position = Vector2(125, 588.33325)
+texture = ExtResource("4_choun")
 
 [node name="Alien" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Idle" unique_id=1664778300 groups=["Room3"]]
 visible = false
@@ -341,14 +375,14 @@ texture = ExtResource("7_dp3eg")
 visible = false
 scale = Vector2(0.6, 0.6)
 
-[node name="Human" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Point" unique_id=116790360 groups=["Room1"]]
-position = Vector2(101.666664, 605)
-texture = ExtResource("5_ya4ey")
-
-[node name="Witch" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Point" unique_id=173891559 groups=["Room2"]]
-visible = false
+[node name="Witch" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Point" unique_id=173891559 groups=["Room1"]]
 position = Vector2(104.99989, 609.6665)
 texture = ExtResource("9_0ld40")
+
+[node name="Human" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Point" unique_id=116790360 groups=["Room2"]]
+visible = false
+position = Vector2(101.66675, 605)
+texture = ExtResource("5_ya4ey")
 
 [node name="Alien" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Point" unique_id=368007800 groups=["Room3"]]
 visible = false
@@ -359,14 +393,14 @@ texture = ExtResource("10_gqmmt")
 visible = false
 scale = Vector2(0.6, 0.6)
 
-[node name="Human" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Press" unique_id=51032970 groups=["Room1"]]
-position = Vector2(76.66667, 663.3333)
-texture = ExtResource("6_eb6dy")
-
-[node name="Witch" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Press" unique_id=2089980899 groups=["Room2"]]
-visible = false
+[node name="Witch" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Press" unique_id=2089980899 groups=["Room1"]]
 position = Vector2(78.33323, 662.9999)
 texture = ExtResource("12_yc10j")
+
+[node name="Human" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Press" unique_id=51032970 groups=["Room2"]]
+visible = false
+position = Vector2(76.66675, 663.33325)
+texture = ExtResource("6_eb6dy")
 
 [node name="Alien" type="Sprite2D" parent="Persistent/PlayerHand/Pointer/Press" unique_id=1194203424 groups=["Room3"]]
 visible = false
