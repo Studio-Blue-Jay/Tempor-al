@@ -6,7 +6,7 @@ var transitioning_scenes: bool = false
 @export var max_bad_inputs: int = 2 ## max incorrect key presses before game over, counter resets per sequence
 
 var alphas = "QWERTYUIOPASDFGHJKLZXCVBNM"
-var input_event_queue: Array = ["shift"]
+var input_event_queue: Array = ["Shift"]
 var sequence_time
 @export var sequence_time_1: float = 120 ## time to complete input sequence, in seconds
 @export var sequence_length_1: int = 9 ## number of random keys to input before shift
@@ -65,12 +65,13 @@ func _unhandled_input(event: InputEvent):
 		if is_next_input_in_queue(event):
 			if input_event_queue.size() > 1:
 				input_event_queue.pop_back()
-				%KeyLabel.text = input_event_queue.back()
-				%Highlight.set_position(key_positions.get_position(get_key_str(event), scene_id))
+				%KeyLabel.set_text(input_event_queue.back())
+				%Highlight.set_position(key_positions.get_position(input_event_queue.back(), scene_id))
 			else:
 				# we know input was (correct) shift in this branch
 				advance_dialogue()
-				%KeyLabel.text = ""
+				%KeyLabel.set_text("")
+				%KeyLabel.set_visible(false)
 			press_key(get_key_str(event))
 		elif event.is_action_pressed("ui_cancel"):
 			$Menu.open()
@@ -114,7 +115,8 @@ func init_input_event_queue():
 		var i = rng.randi_range(0, len(alphas) - 1)
 		input_event_queue.append(alphas[i])
 	# TODO: all spots with KeyLabel.text should use a prettier method to indicate which key to press
-	%KeyLabel.text = input_event_queue.back()
+	%KeyLabel.set_text(input_event_queue.back())
+	%KeyLabel.set_visible(true)
 	%Highlight.set_position(key_positions.get_position(input_event_queue.back(), scene_id))
 
 	%DeathTimer.start(sequence_time)
