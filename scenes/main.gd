@@ -62,6 +62,7 @@ func _unhandled_input(event: InputEvent):
 	#   triggers main player action
 	if input_paused || transitioning_scenes: return
 	if event is InputEventKey:
+		%Highlight/AnimationPlayer.play("burst")
 		if is_next_input_in_queue(event):
 			if input_event_queue.size() > 1:
 				input_event_queue.pop_back()
