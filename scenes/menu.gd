@@ -13,7 +13,8 @@ func _ready():
 func _input(event: InputEvent):
 	if event.is_action_pressed("ui_cancel"):
 		close()
-	$/root.set_input_as_handled() # input won't propagate to main
+	if event is InputEventKey:
+		$/root.set_input_as_handled() # blocks input keys from handled by game
 
 func _on_master_vol_drag_ended(value_changed: bool) -> void:
 	if !value_changed: pass
@@ -38,7 +39,6 @@ func _on_narrator_vol_drag_ended(value_changed: bool) -> void:
 
 func _on_back_to_game_pressed() -> void:
 	close()
-
 
 func open():
 	set_visible(true)

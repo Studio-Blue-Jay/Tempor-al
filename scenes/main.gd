@@ -10,6 +10,12 @@ var room_groups = [
 	"Room2",
 	"Room3",
 ]
+var room_audio = [
+	load("res://assets/audio/Phases_MainTheme_Runes.mp3"),
+	load("res://assets/audio/Phases - Main Theme - Dark Jazz.wav"),
+	load("res://assets/audio/Phases - Main Theme - SyFy.wav"),
+	load("res://assets/audio/Phases - Main Theme - Bossa Nova.wav"),
+]
 @export_range(0, 2) var scene_id: int = 0 ## must be < room_groups size
 
 var input_event_queue: Array = ["shift"]
@@ -102,13 +108,17 @@ func _ready() -> void:
 	Events.next_room.connect(_next_room)
 	Events.game_over.connect(_game_over)
 	Events.victory.connect(_victory)
+	_start_game()
 
+func _start_game(): # title screen will call this to start the game
 	# set room 1 nodes visible, others invisible
 	for group in room_groups:
 		for node in get_tree().get_nodes_in_group(group):
 			node.set_visible(false)
 	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		node.set_visible(true)
+	Events.start_audio.emit(room_audio[scene_id])
+
 
 func _unhandled_input(event: InputEvent):
 	# InputMap has "shift": Shift (latin equivalent)
@@ -195,7 +205,6 @@ func advance_dialogue():
 	input_paused = true
 	Events.start_text.emit(dialogue_module.get_next_dialogue_text(),
 							dialogue_module.get_next_dialogue_duration())
-	Events.start_audio.emit(dialogue_module.get_next_dialogue_audio())
 	tween_trigger_next_room(dialogue_module.get_next_dialogue_trigger())
 	dialogue_module.advance_dialogue()
 
@@ -219,11 +228,13 @@ func _next_room():
 	%DeathTimer.pause()
 	%KeyLabel.set_visible(false)
 	# print_debug("next room")
-
+	
+	Events.end_audio.emit()
 	Events.start_room_change.emit()
 	await Events.mid_room_change
 
 	scene_id += 1
+	Events.start_audio.emit(room_audio[scene_id])
 	if scene_id >= room_groups.size():
 		Events.victory.emit()
 		return
@@ -254,7 +265,7 @@ func _game_over():
 	await Events.mid_room_change
 
 	$GameOver.open()
-	scene_id = -1
+	scene_id = scene_id-1
 
 	await Events.end_room_change
 	transitioning_scenes = false
