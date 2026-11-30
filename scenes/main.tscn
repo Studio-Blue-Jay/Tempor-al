@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cnfrksj6gvpjo" path="res://assets/sprites/hand_point_human.png" id="5_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://ds6e8cyrd4n53" path="res://assets/sprites/hand_press_human.png" id="6_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://bjd3rbyeg44q1" path="res://assets/sprites/hand_idle_alien.png" id="7_dp3eg"]
+[ext_resource type="Script" uid="uid://cd7381n6vphrw" path="res://scenes/pointer.gd" id="7_og1vs"]
 [ext_resource type="Texture2D" uid="uid://dhexxb27jxhid" path="res://assets/sprites/hand_point_witch.png" id="9_0ld40"]
 [ext_resource type="Texture2D" uid="uid://cbstxkv3dqwlg" path="res://assets/sprites/hand_point_alien.png" id="10_gqmmt"]
 [ext_resource type="Texture2D" uid="uid://b0oe83rgko001" path="res://assets/sprites/hand_press_witch.png" id="12_yc10j"]
@@ -242,6 +243,7 @@ texture = ExtResource("3_y6deb")
 centered = false
 
 [node name="Room2" type="Node2D" parent="." unique_id=2119375348 groups=["Room2"]]
+visible = false
 
 [node name="BackgroundPresent" type="Sprite2D" parent="Room2" unique_id=1648781239]
 scale = Vector2(0.3, 0.3)
@@ -316,8 +318,19 @@ theme_override_font_sizes/font_size = 48
 [node name="PlayerHand" type="Node2D" parent="Persistent" unique_id=791479490]
 unique_name_in_owner = true
 
+[node name="Room1Position" type="Marker2D" parent="Persistent/PlayerHand" unique_id=1808336392]
+position = Vector2(955, 374)
+
+[node name="Room2Position" type="Marker2D" parent="Persistent/PlayerHand" unique_id=223976539]
+position = Vector2(809, 432)
+
+[node name="Room3Position" type="Marker2D" parent="Persistent/PlayerHand" unique_id=611714953]
+position = Vector2(452, 481)
+
 [node name="Pointer" type="Node2D" parent="Persistent/PlayerHand" unique_id=1512091112]
-position = Vector2(905, 306)
+position = Vector2(955, 374)
+script = ExtResource("7_og1vs")
+positions = PackedVector2Array(955, 374, 809, 432, 452, 481)
 
 [node name="Idle" type="Node2D" parent="Persistent/PlayerHand/Pointer" unique_id=1502357131]
 scale = Vector2(0.6, 0.6)

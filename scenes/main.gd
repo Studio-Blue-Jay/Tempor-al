@@ -10,7 +10,7 @@ var room_groups = [
 	"Room2",
 	"Room3",
 ]
-@export_range(0, 2) var scene_id: int = 0 ## must be < room_groups size
+@export_range(0, 2) var scene_id: int = 0 ## must be < room_groups size, starts game in selected scene
 
 var input_event_queue: Array = ["shift"]
 var sequence_time
@@ -26,7 +26,11 @@ var rng = RandomNumberGenerator.new()
 var alphas = "QWERTYUIOPASDFGHJKLZXCVBNM"
 
 var press_key_tween: Tween = null
-@onready var pointer_pos = %PlayerHand/Pointer.position
+@onready var pointer_positions = [
+	%PlayerHand/Room1Position.position,
+	%PlayerHand/Room2Position.position,
+	%PlayerHand/Room3Position.position,
+]
 var key_positions: PackedVector2Array = [
 	Vector2(139, 411), # Q
 	Vector2(179, 411), # W
@@ -102,6 +106,8 @@ func _ready() -> void:
 	Events.next_room.connect(_next_room)
 	Events.game_over.connect(_game_over)
 	Events.victory.connect(_victory)
+
+	%PlayerHand/Pointer.position = pointer_positions[scene_id]
 
 	# set room 1 nodes visible, others invisible
 	for group in room_groups:
@@ -189,7 +195,7 @@ func press_key(key_index: int):
 	press_key_tween = get_tree().create_tween()
 	press_key_tween.tween_property(%PlayerHand/Pointer, "position", key_pos, to_key_duration)
 	press_key_tween.tween_interval(hold_duration)
-	press_key_tween.tween_property(%PlayerHand/Pointer, "position", pointer_pos, from_key_duration)
+	press_key_tween.tween_property(%PlayerHand/Pointer, "position", pointer_positions[scene_id], from_key_duration)
 
 func advance_dialogue():
 	input_paused = true
@@ -229,6 +235,7 @@ func _next_room():
 		return
 	dialogue_module.empty_lines()
 	dialogue_module.retrieve_lines_from_registry(scene_id)
+	%PlayerHand/Pointer.position = pointer_positions[scene_id]
 	for group in room_groups:
 		for node in get_tree().get_nodes_in_group(group):
 			if group == room_groups[scene_id - 1] && node.has_method("_on_room_exit"):
