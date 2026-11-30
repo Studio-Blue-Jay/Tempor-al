@@ -12,8 +12,8 @@ extends Node2D
 
 func _process(_delta: float):
 	if Engine.is_editor_hint():
-		positions[0] = $"../Room1Position".global_position
-		positions[1] = $"../Room2Position".global_position
-		positions[2] = $"../Room3Position".global_position
+		positions[0] = $"../Room1Position".position
+		positions[1] = $"../Room2Position".position
+		positions[2] = $"../Room3Position".position
 		position = positions[scene_id]
 
