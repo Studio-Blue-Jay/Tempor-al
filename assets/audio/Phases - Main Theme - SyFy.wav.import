@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b8uoslos5m5ee"
+path="res://.godot/imported/Phases - Main Theme - SyFy.wav-cb205481853a530667c7def5c9a88db5.sample"
+
+[deps]
+
+source_file="res://assets/audio/Phases - Main Theme - SyFy.wav"
+dest_files=["res://.godot/imported/Phases - Main Theme - SyFy.wav-cb205481853a530667c7def5c9a88db5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
