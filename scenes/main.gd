@@ -119,7 +119,7 @@ func _unhandled_input(event: InputEvent):
 			if input_event_queue.size() > 1:
 				input_event_queue.pop_back()
 				%KeyLabel.text = input_event_queue.back()
-				%Highlight.set_position(highlight_positions[input_event_queue.back()]) 
+				%Highlight.set_position(highlight_positions[input_event_queue.back()])
 			else:
 				# we know input was (correct) shift in this branch
 				advance_dialogue()
@@ -168,8 +168,8 @@ func init_input_event_queue():
 		input_event_queue.append(alphas[i])
 	# TODO: all spots with KeyLabel.text should use a prettier method to indicate which key to press
 	%KeyLabel.text = input_event_queue.back()
-	%Highlight.set_position(highlight_positions[input_event_queue.back()]) 
-	
+	%Highlight.set_position(highlight_positions[input_event_queue.back()])
+
 	%DeathTimer.start(sequence_time)
 
 func press_key(key_index: int):
@@ -229,11 +229,12 @@ func _next_room():
 		return
 	dialogue_module.empty_lines()
 	dialogue_module.retrieve_lines_from_registry(scene_id)
-	for node in get_tree().get_nodes_in_group(room_groups[scene_id - 1]):
-		if node.has_method("_on_room_exit"):
-			node._on_room_exit()
-		else:
-			node.set_visible(false)
+	for group in room_groups:
+		for node in get_tree().get_nodes_in_group(group):
+			if group == room_groups[scene_id - 1] && node.has_method("_on_room_exit"):
+				node._on_room_exit()
+			else:
+				node.set_visible(false)
 	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		if node.has_method("_on_room_enter"):
 			node._on_room_enter()
