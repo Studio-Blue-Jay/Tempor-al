@@ -58,6 +58,36 @@ var key_positions: PackedVector2Array = [
 	Vector2(602, 490), # R_SHIFT
 	# TODO: add mouse buttons and additional keys
 ]
+var highlight_positions = {
+	"Q": Vector2(139, 411), # Q
+	"W": Vector2(179, 411), # W
+	"E": Vector2(219, 411), # E
+	"R": Vector2(259, 411), # R
+	"T": Vector2(299, 411), # T
+	"Y": Vector2(339, 411), # Y
+	"U": Vector2(379, 411), # U
+	"I": Vector2(419, 411), # I
+	"O": Vector2(459, 411), # O
+	"P": Vector2(499, 411), # P
+	"A": Vector2(152, 447), # A
+	"S": Vector2(192, 447), # S
+	"D": Vector2(232, 447), # D
+	"F": Vector2(272, 447), # F
+	"G": Vector2(312, 447), # G
+	"H": Vector2(352, 447), # H
+	"J": Vector2(392, 447), # J
+	"K": Vector2(432, 447), # K
+	"L": Vector2(472, 447), # L
+	"Z": Vector2(170, 490), # Z
+	"X": Vector2(210, 490), # X
+	"C": Vector2(250, 490), # C
+	"V": Vector2(290, 490), # V
+	"B": Vector2(330, 490), # B
+	"N": Vector2(370, 490), # N
+	"M": Vector2(410, 490), # M
+	"shift": Vector2(111, 490), # L_SHIFT
+	# TODO: add mouse buttons and additional keys
+}
 @onready var left_shift_index = len(key_positions) - 2
 @onready var right_shift_index = len(key_positions) - 1
 
@@ -89,6 +119,7 @@ func _unhandled_input(event: InputEvent):
 			if input_event_queue.size() > 1:
 				input_event_queue.pop_back()
 				%KeyLabel.text = input_event_queue.back()
+				%Highlight.set_position(highlight_positions[input_event_queue.back()]) 
 			else:
 				# we know input was (correct) shift in this branch
 				advance_dialogue()
@@ -137,6 +168,8 @@ func init_input_event_queue():
 		input_event_queue.append(alphas[i])
 	# TODO: all spots with KeyLabel.text should use a prettier method to indicate which key to press
 	%KeyLabel.text = input_event_queue.back()
+	%Highlight.set_position(highlight_positions[input_event_queue.back()]) 
+	
 	%DeathTimer.start(sequence_time)
 
 func press_key(key_index: int):
