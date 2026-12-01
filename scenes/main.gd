@@ -1,5 +1,5 @@
 extends Node2D
-
+class_name Main
 @export_group("Input")
 var input_paused: bool = false
 var transitioning_scenes: bool = false
@@ -42,7 +42,15 @@ var rng := RandomNumberGenerator.new()
 var dialogue_module := DialogueModule.new()
 var press_key_tween: Tween = null
 var key_positions := KeyPositions.new()
+var gamestate := GameState.MENU
 
+enum GameState {
+	MENU,
+	TRANSITION,
+	TRANSITION_WAITINPUT,
+	DIALOGUE,
+	KEY_INPUT_SEQUENCE,
+}
 
 func _ready() -> void:
 	add_child(key_positions)
@@ -66,33 +74,67 @@ func _start_game(): # title screen will call this to start the game
 	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		node.set_visible(true)
 	Events.start_audio.emit(room_audio[scene_id])
+	%KeyLabel.set_text("")
+	%KeyLabel.set_visible(false)
+	%DeathTimer.pause()
+	advance_dialogue()
+	gamestate = GameState.DIALOGUE
 
-
+func _transition_state():
+	if gamestate == GameState.KEY_INPUT_SEQUENCE:
+		if input_event_queue.size() == 0:
+			gamestate = GameState.DIALOGUE
+			pause_input_sequence()
+			
+	elif gamestate == GameState.DIALOGUE:
+		var trigger = dialogue_module.get_next_dialogue_trigger()
+		if trigger == DialogueLine.Trigger.SEQUENCE_START:
+			var tween = get_tree().create_tween()
+			tween.tween_await(Events.end_text)
+			tween.tween_callback(init_input_event_queue)
+			tween.tween_callback(func(): gamestate = GameState.KEY_INPUT_SEQUENCE)
+		
+		elif trigger == DialogueLine.Trigger.AFTER || trigger == DialogueLine.Trigger.BEFORE:
+			var tween = get_tree().create_tween()
+			if trigger == DialogueLine.Trigger.AFTER:
+				tween.tween_await(Events.end_text)
+			# else BEFORE
+			tween.tween_callback(Events.next_room.emit)
+			
+	elif gamestate == GameState.TRANSITION || gamestate == GameState.TRANSITION_WAITINPUT || gamestate == GameState.MENU:
+		# these states don't change when checked
+		pass
+	
 func _unhandled_input(event: InputEvent):
 	# InputMap has "shift": Shift (latin equivalent)
-	#   triggers main player action
-	if input_paused || transitioning_scenes: return
-	if event is InputEventKey:
-		if is_next_input_in_queue(event):
-			if input_event_queue.size() > 1:
+	# triggers main player action
+	if gamestate == GameState.MENU || gamestate == GameState.TRANSITION:
+		return
+	elif gamestate == GameState.KEY_INPUT_SEQUENCE:
+		if event is InputEventKey:
+			if is_next_input_in_queue(event):
 				input_event_queue.pop_back()
-				%KeyLabel.set_text(input_event_queue.back())
-				%Highlight.set_position(key_positions.get_position(input_event_queue.back(), scene_id))
-			else:
-				# we know input was (correct) shift in this branch
-				advance_dialogue()
-				%KeyLabel.set_text("")
-				%KeyLabel.set_visible(false)
-			press_key(get_key_str(event))
+				if input_event_queue.size() > 1:
+					%KeyLabel.set_text(input_event_queue.back())
+					%Highlight.set_position(key_positions.get_position(input_event_queue.back(), scene_id))
+				else:
+					pause_input_sequence()
+				press_key(get_key_str(event))
+				_transition_state()
+			elif event.is_action_pressed("ui_cancel"):
+				$Menu.open()
+			elif event.is_pressed() && !event.is_echo():
+				Events.bad_input.emit()
+				press_key(get_key_str(event))
+		elif event is InputEventMouseButton && event.is_pressed() && !event.is_echo():
+			Events.bad_input.emit()
+			press_key("MB") # TODO: haven't added mouse buttons yet
+	elif gamestate == GameState.DIALOGUE:
+		if !input_paused and (event is InputEventKey 
+		or (event is InputEventMouseButton && event.is_pressed() && !event.is_echo())):
+			advance_dialogue()
 		elif event.is_action_pressed("ui_cancel"):
 			$Menu.open()
-		elif event.is_pressed() && !event.is_echo():
-			Events.bad_input.emit()
-			press_key(get_key_str(event))
-	elif event is InputEventMouseButton && event.is_pressed() && !event.is_echo():
-		Events.bad_input.emit()
-		press_key("MB") # TODO: haven't added mouse buttons yet
-
 
 func is_next_input_in_queue(event: InputEvent) -> bool:
 	# print_debug("keycode string: ", OS.get_keycode_string(event.keycode))
@@ -130,7 +172,13 @@ func init_input_event_queue():
 	%KeyLabel.set_visible(true)
 	%Highlight.set_position(key_positions.get_position(input_event_queue.back(), scene_id))
 
+	%DeathTimer.resume()
 	%DeathTimer.start(sequence_time)
+
+func pause_input_sequence():
+	%KeyLabel.set_text("")
+	%KeyLabel.set_visible(false)
+	%DeathTimer.pause()
 
 func press_key(key_str: String):
 	%PlayerHand/AnimationPlayer.stop()
@@ -153,29 +201,16 @@ func advance_dialogue():
 	input_paused = true
 	Events.start_text.emit(dialogue_module.get_next_dialogue_text(),
 							dialogue_module.get_next_dialogue_duration())
-	tween_trigger_next_room(dialogue_module.get_next_dialogue_trigger())
+	_transition_state()
 	dialogue_module.advance_dialogue()
 
-func tween_trigger_next_room(trigger: DialogueLine.Trigger):
-	if trigger == DialogueLine.Trigger.NONE:
-		pass
-	else:
-		var tween = get_tree().create_tween()
-		if trigger == DialogueLine.Trigger.AFTER:
-			tween.tween_await(Events.end_text)
-		# else BEFORE
-		tween.tween_callback(Events.next_room.emit)
-
-
 func _dialogue_played():
-	init_input_event_queue()
 	input_paused = false
 
 func _next_room():
-	transitioning_scenes = true
+	gamestate = GameState.TRANSITION
 	%DeathTimer.pause()
 	%KeyLabel.set_visible(false)
-	# print_debug("next room")
 	
 	Events.end_audio.emit()
 	Events.start_room_change.emit()
@@ -201,15 +236,11 @@ func _next_room():
 		else:
 			node.set_visible(true)
 
-	init_input_event_queue()
-
 	await Events.end_room_change
-	%DeathTimer.resume()
-	%KeyLabel.set_visible(true)
-	transitioning_scenes = false
+	gamestate = GameState.DIALOGUE
 
 func _game_over():
-	transitioning_scenes = true
+	gamestate = GameState.TRANSITION
 
 	Events.start_room_change.emit()
 	await Events.mid_room_change
@@ -218,10 +249,10 @@ func _game_over():
 	scene_id = scene_id-1
 
 	await Events.end_room_change
-	transitioning_scenes = false
+	gamestate = GameState.TRANSITION_WAITINPUT
 
 func _victory():
-	transitioning_scenes = true
+	gamestate = GameState.TRANSITION
 
 	Events.start_room_change.emit()
 	await Events.mid_room_change
@@ -230,4 +261,4 @@ func _victory():
 	scene_id = -1
 
 	await Events.end_room_change
-	transitioning_scenes = false
+	gamestate = GameState.TRANSITION_WAITINPUT

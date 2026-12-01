@@ -6,7 +6,7 @@ func _ready():
 	Events.mid_room_change.connect(close)
 
 func _input(event: InputEvent):
-	if $/root/World.transitioning_scenes: return
+	if $/root/World.gamestate == Main.GameState.TRANSITION: return
 	if event is InputEventKey:
 		Events.next_room.emit()
 	$/root.set_input_as_handled() # input won't propagate to main
