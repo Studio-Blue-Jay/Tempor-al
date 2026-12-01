@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_nusq7")
-line_text = "“What will come of my making…”"
-line_id = 21
+line_text = "“What will come of my making…?”"
+line_id = 20
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

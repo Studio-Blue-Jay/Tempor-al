@@ -24,11 +24,16 @@ var room_groups = [
 
 @export_range(0, 2) var scene_id: int = 0 ## must be < room_groups size, starts game in selected scene
 
-var room_audio = [
+var room_music = [
 	load("res://assets/audio/Phases_MainTheme_Runes.mp3"),
 	load("res://assets/audio/Phases - Main Theme - Dark Jazz.wav"),
 	load("res://assets/audio/Phases - Main Theme - SyFy.wav"),
 	load("res://assets/audio/Phases - Main Theme - Bossa Nova.wav"),
+]
+var room_sfx = [
+	load("res://assets/audio/KNIFE-SHEATH_GEN-HDF-16417.wav"),
+	load("res://assets/audio/Computer-Mouse-Computer-Mouse-Enter-Key-Click_GEN-HD3-33882.wav"),
+	load("res://assets/audio/Elements_Doubles 01.wav"),
 ]
 
 @onready var pointer_positions = [
@@ -62,9 +67,9 @@ func _ready() -> void:
 	Events.next_room.connect(_next_room)
 	Events.game_over.connect(_game_over)
 	Events.victory.connect(_victory)
-	_start_game()
+	_start_room()
 
-func _start_game(): # title screen will call this to start the game
+func _start_room(): # title screen will call this to start the game
 	%PlayerHand/Pointer.position = pointer_positions[scene_id]
 	# set room 1 nodes visible, others invisible
 	for group in room_groups:
@@ -72,7 +77,7 @@ func _start_game(): # title screen will call this to start the game
 			node.set_visible(false)
 	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		node.set_visible(true)
-	Events.start_audio.emit(room_audio[scene_id])
+	Events.start_audio.emit(room_music[scene_id])
 	gamestate = GameState.DIALOGUE
 	advance_dialogue()
 
@@ -93,7 +98,7 @@ func _transition_state():
 
 		elif trigger == DialogueLine.Trigger.AFTER || trigger == DialogueLine.Trigger.BEFORE:
 			var tween = get_tree().create_tween()
-			if trigger == DialogueLine.Trigger.AFTER:
+			if trigger == DialogueLine.Trigger.AFTER and len(dialogue_module.get_next_dialogue_text()) > 0:
 				tween.tween_await(Events.end_text)
 			# else BEFORE
 			tween.tween_callback(Events.next_room.emit)
@@ -151,6 +156,7 @@ func get_key_str(event: InputEventKey) -> String:
 
 func init_input_event_queue():
 	input_event_queue.append("Shift")
+	%SFXBus.stream = room_sfx[scene_id]
 	var sequence_length = 0
 	match scene_id:
 		0:
@@ -201,6 +207,8 @@ func advance_dialogue():
 	input_paused = true
 	Events.start_text.emit(dialogue_module.get_next_dialogue_text(),
 							dialogue_module.get_next_dialogue_duration())
+	if dialogue_module.get_next_dialogue_audio() != null:
+		Events.play_sfx.emit(dialogue_module.get_next_dialogue_audio())
 	_transition_state()
 	dialogue_module.advance_dialogue()
 
@@ -213,11 +221,10 @@ func _next_room():
 	%KeyLabel.set_visible(false)
 
 	Events.end_audio.emit()
-	Events.start_room_change.emit()
+	Events.start_room_change.emit(scene_id+1)
 	await Events.mid_room_change
 
 	scene_id += 1
-	Events.start_audio.emit(room_audio[scene_id])
 	if scene_id >= room_groups.size():
 		Events.victory.emit()
 		return
@@ -237,12 +244,12 @@ func _next_room():
 			node.set_visible(true)
 
 	await Events.end_room_change
-	gamestate = GameState.DIALOGUE
+	_start_room()
 
 func _game_over():
 	gamestate = GameState.TRANSITION
 
-	Events.start_room_change.emit()
+	Events.start_room_change.emit(4)
 	await Events.mid_room_change
 
 	$GameOver.open()
@@ -254,7 +261,7 @@ func _game_over():
 func _victory():
 	gamestate = GameState.TRANSITION
 
-	Events.start_room_change.emit()
+	Events.start_room_change.emit(4)
 	await Events.mid_room_change
 
 	$Victory.open()

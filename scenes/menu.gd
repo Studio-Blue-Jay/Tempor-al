@@ -7,7 +7,7 @@ func _ready():
 	%MasterVol.value = AudioServer.get_bus_volume_linear(bus_idx)
 	bus_idx = AudioServer.get_bus_index("Music")
 	%MusicVol.value = AudioServer.get_bus_volume_linear(bus_idx)
-	bus_idx = AudioServer.get_bus_index("Narrator")
+	bus_idx = AudioServer.get_bus_index("SFX")
 	%NarratorVol.value = AudioServer.get_bus_volume_linear(bus_idx)
 
 func _input(event: InputEvent):
@@ -32,10 +32,10 @@ func _on_music_vol_drag_ended(value_changed: bool) -> void:
 
 func _on_narrator_vol_drag_ended(value_changed: bool) -> void:
 	if !value_changed: pass
-	var bus_idx = AudioServer.get_bus_index("Narrator")
+	var bus_idx = AudioServer.get_bus_index("SFX")
 	var volume_linear = %NarratorVol.value
 	AudioServer.set_bus_volume_linear(bus_idx, volume_linear)
-	print_debug("set narrator bus [", bus_idx, "] volume to ", volume_linear)
+	print_debug("set sfx bus [", bus_idx, "] volume to ", volume_linear)
 
 func _on_back_to_game_pressed() -> void:
 	close()

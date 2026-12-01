@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bctj3htisjpi1"]
 
 [ext_resource type="Script" uid="uid://dbg0sfdp8x88q" path="res://scenes/transition_animation.gd" id="1_kdkks"]
-[ext_resource type="Texture2D" uid="uid://mxqjiewe1rj1" path="res://assets/sprites/PLACEHOLDER_bg_1.png" id="2_i4277"]
+[ext_resource type="Texture2D" uid="uid://brnuve5miru5e" path="res://assets/sprites/black_pixel.png" id="4_316oi"]
 
 [sub_resource type="Shader" id="Shader_1438b"]
 code = "shader_type canvas_item;
@@ -26,7 +26,11 @@ corner_detail = 20
 
 [node name="TransitionAnimation" type="CanvasLayer" unique_id=145409278]
 script = ExtResource("1_kdkks")
-transition_background_1 = ExtResource("2_i4277")
+transition_background_1 = ExtResource("4_316oi")
+transition_background_2 = ExtResource("4_316oi")
+transition_background_3 = ExtResource("4_316oi")
+transition_background_lose = ExtResource("4_316oi")
+transition_background_win = ExtResource("4_316oi")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1486688069]
 anchors_preset = 15

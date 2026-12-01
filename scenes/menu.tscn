@@ -98,7 +98,7 @@ step = 0.01
 
 [node name="Narrator" type="Label" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer" unique_id=284487924]
 layout_mode = 2
-text = "Narrator"
+text = "Sound Effects"
 
 [node name="NarratorVol" type="HSlider" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer" unique_id=2009367158]
 unique_name_in_owner = true

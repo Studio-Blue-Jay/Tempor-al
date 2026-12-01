@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://djxxvi0xwnke3"
+path="res://.godot/imported/UIAlert_App Feedback Or Message Alert_GEN-HD6-53587.wav-f1a3a486d2a3d1c56eafe1eb3edb7ac8.sample"
+
+[deps]
+
+source_file="res://assets/audio/UIAlert_App Feedback Or Message Alert_GEN-HD6-53587.wav"
+dest_files=["res://.godot/imported/UIAlert_App Feedback Or Message Alert_GEN-HD6-53587.wav-f1a3a486d2a3d1c56eafe1eb3edb7ac8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

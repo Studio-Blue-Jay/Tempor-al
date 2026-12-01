@@ -9,7 +9,7 @@ func _ready() -> void:
 	Events.mid_room_change.connect(_clear_text)
 	Events.skip_text.connect(_on_skip_text)
 
-func _on_start_text(text: String, duration: float) -> void:
+func _on_start_text(text: String, _duration: float) -> void:
 	%NarratorText.visible_ratio = 0.0
 	%NarratorText.text = text
 	currentTween = get_tree().create_tween()
