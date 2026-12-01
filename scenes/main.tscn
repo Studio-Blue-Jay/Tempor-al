@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://d1gud0iu832kc" path="res://scenes/victory.tscn" id="17_0ld40"]
 [ext_resource type="PackedScene" uid="uid://bpa456sscevpw" path="res://scenes/game_over.tscn" id="17_dp3eg"]
 [ext_resource type="Theme" uid="uid://dw1r5r183ry3i" path="res://assets/themes/fontTheme1.tres" id="20_gqmmt"]
+[ext_resource type="PackedScene" uid="uid://dcj405megilb7" path="res://scenes/highlight.tscn" id="21_vxglm"]
 
 [sub_resource type="Animation" id="Animation_sugp2"]
 resource_name = "RESET"
@@ -336,6 +337,9 @@ offset_bottom = 98.0
 theme = ExtResource("20_gqmmt")
 theme_override_font_sizes/font_size = 48
 
+[node name="Highlight" parent="Persistent" unique_id=1934231558 instance=ExtResource("21_vxglm")]
+unique_name_in_owner = true
+
 [node name="PlayerHand" type="Node2D" parent="Persistent" unique_id=791479490]
 unique_name_in_owner = true
 
@@ -429,13 +433,6 @@ libraries/ = SubResource("AnimationLibrary_y6deb")
 
 [node name="BadInputs" parent="Persistent" unique_id=2067791451 instance=ExtResource("16_jscy8")]
 position = Vector2(119, 246)
-
-[node name="Highlight" type="Panel" parent="Persistent" unique_id=1151344170]
-unique_name_in_owner = true
-offset_left = 120.0
-offset_top = 406.0
-offset_right = 146.0
-offset_bottom = 436.0
 
 [node name="CaptionPanel" parent="." unique_id=2106379492 instance=ExtResource("3_sugp2")]
 script = ExtResource("4_jyhfs")

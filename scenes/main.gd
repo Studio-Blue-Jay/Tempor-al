@@ -109,6 +109,7 @@ func _unhandled_input(event: InputEvent):
 	elif gamestate == GameState.KEY_INPUT_SEQUENCE:
 		if event is InputEventKey:
 			if is_next_input_in_queue(event):
+		    %Highlight/AnimationPlayer.play("burst")
 				input_event_queue.pop_back()
 				if input_event_queue.size() > 1:
 					%KeyLabel.set_text(input_event_queue.back())
