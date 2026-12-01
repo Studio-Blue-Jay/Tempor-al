@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://c3mfb5k7ep1pl"]
 
+[ext_resource type="AudioStream" uid="uid://oj36bi84260v" path="res://assets/audio/Alien Siren Scream.wav" id="1_3jgg6"]
 [ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_pvgqi"]
 
 [resource]
 script = ExtResource("1_pvgqi")
 line_text = "BRRR BRRR!
 "
+audio_resource = ExtResource("1_3jgg6")
 scene_id = 2
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

@@ -5,7 +5,6 @@ extends AudioStreamPlayer2D
 func _ready() -> void:
 	Events.start_audio.connect(_on_start_audio)
 	Events.end_audio.connect(_on_end_audio)
-	 
 	
 func _on_start_audio(audio_clip: AudioStream) -> void:
 	self.volume_db = 0

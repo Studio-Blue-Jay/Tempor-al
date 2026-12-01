@@ -5,10 +5,11 @@ extends Node
 signal start_text(text: String, duration: float)  # event to start associated UIs to show text
 signal skip_text()                       # skip to the end of a line of text
 signal end_text()                        # callback event when UIs are done showing text
-signal start_audio(clip: AudioStream)    # event to start associated audio players to play dialogue
-signal end_audio()                       # callback event when associated audio players are done play dialogue
+signal start_audio(clip: AudioStream)    # event to start music
+signal end_audio()                       # force audio players to stop playing music
+signal play_sfx(clip: AudioStream)       # play SFX clip
 signal next_room()                       # event to trigger room transition
-signal start_room_change()               # emit when room transition animation begins
+signal start_room_change(dest_scene_id: int) # emit when room transition animation begins
 signal mid_room_change()                 # emit when screen is covered
 signal end_room_change()                 # emit when screen is uncovered
 signal bad_input()                       # emit on invalid key or mouse button

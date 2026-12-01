@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://capb26njf0y55"
+path="res://.godot/imported/Elements_Doubles 01.wav-a239b58e4e672816168f164808d42113.sample"
+
+[deps]
+
+source_file="res://assets/audio/Elements_Doubles 01.wav"
+dest_files=["res://.godot/imported/Elements_Doubles 01.wav-a239b58e4e672816168f164808d42113.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
