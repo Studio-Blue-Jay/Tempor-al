@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_58jax")
-line_text = "Would be a lot easier if they just told us what we're doing here..."
+line_text = "A security officer walks past your deck. You walk up behind him, and rip his gun from the holster.
+"
 scene_id = 1
-line_id = 2
+line_id = 21
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://dvkvr0poa3j3j"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_qic0c"]
+
+[resource]
+script = ExtResource("1_qic0c")
+line_text = "The final sequence is initiated. The ship is pulled towards the black hole. The crew braces for oblivion.
+"
+scene_id = 2
+line_id = 21
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

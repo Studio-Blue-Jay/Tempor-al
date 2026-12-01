@@ -7,5 +7,5 @@ script = ExtResource("1_8ntso")
 line_text = "The black hole folds inward. The crew is frantic. Your commander screams for action.
 "
 scene_id = 2
-line_id = 5
+line_id = 14
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

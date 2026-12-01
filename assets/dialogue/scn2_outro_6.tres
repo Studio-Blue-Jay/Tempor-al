@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://owuyogxsfcek"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_m41om"]
+
+[resource]
+script = ExtResource("1_m41om")
+line_text = "DARKNESS: “WAS CREATED BY ONE WHO BECAME MANY.”"
+scene_id = 2
+line_id = 26
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

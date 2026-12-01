@@ -6,5 +6,5 @@
 script = ExtResource("1_ohqi6")
 line_text = "The words crawl through your mind. You find yourself whispering them to yourself."
 scene_id = 1
-line_id = 8
+line_id = 14
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://drer6e85ls8aw"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_xghkl"]
+
+[resource]
+script = ExtResource("1_xghkl")
+line_text = "Your ship’s artificial intelligence is given life, as your master speaks with its voice."
+scene_id = 2
+line_id = 23
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

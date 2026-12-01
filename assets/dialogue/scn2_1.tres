@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_7njg4")
-line_text = "You enter the procedures to begin activating the dampeners."
+line_text = "Your station within the ship is ablare with sirens and emergency lights. Techs run to and fro across the deck.
+"
 scene_id = 2
 line_id = 1
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

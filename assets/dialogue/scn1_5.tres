@@ -7,5 +7,5 @@ script = ExtResource("1_e11l7")
 line_text = "\"What?\""
 trigger = 3
 scene_id = 1
-line_id = 5
+line_id = 11
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

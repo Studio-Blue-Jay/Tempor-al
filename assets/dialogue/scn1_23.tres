@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://rtbhgex3e3mw"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_yr3mv"]
+
+[resource]
+script = ExtResource("1_yr3mv")
+line_text = "Would be a lot easier if they just told us what we're doing here..."
+scene_id = 1
+line_id = 8
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

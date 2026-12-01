@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_h484h")
-line_text = "You enter a few command lines into the code index. The instructions are vague, but you do your best."
+line_text = "The terminal lights up your dingy cubicle. A queue of code tasks sit in your program’s to-do list.
+"
 scene_id = 1
 line_id = 1
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

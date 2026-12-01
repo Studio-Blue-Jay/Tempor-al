@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://yr4xvi4j7lig"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_c6b8k"]
+
+[resource]
+script = ExtResource("1_c6b8k")
+line_text = "Yet, at the end, a message from an unknown source comes through. The words glitch and stutter, but are readable in moments."
+scene_id = 2
+line_id = 4
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

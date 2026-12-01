@@ -7,5 +7,5 @@ script = ExtResource("1_rj3hn")
 line_text = "Your hands reach for the keyboard. As pain becomes remembrance, your minds become one, and you work to put your spell into code."
 trigger = 3
 scene_id = 1
-line_id = 10
+line_id = 16
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

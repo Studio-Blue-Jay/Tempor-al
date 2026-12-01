@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_pax21")
 line_text = "\"...anál nathrach, orth’ bháis’s bethad, do chél dénmha...\""
-trigger = 2
 scene_id = 1
-line_id = 11
+line_id = 17
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

@@ -6,5 +6,5 @@
 script = ExtResource("1_svid4")
 line_text = "The ship is set to intercept with the star. The commander screams; he doesn't know why the ship won't turn."
 scene_id = 2
-line_id = 9
+line_id = 18
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

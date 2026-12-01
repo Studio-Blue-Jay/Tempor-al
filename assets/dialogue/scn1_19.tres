@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://djcr5uyma634t"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_ejtud"]
+
+[resource]
+script = ExtResource("1_ejtud")
+line_text = "You smile. The future holds the answer."
+scene_id = 1
+line_id = 20
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"
