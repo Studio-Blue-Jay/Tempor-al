@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://5a3k4wxdjn2v"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_ra3cx"]
+
+[resource]
+script = ExtResource("1_ra3cx")
+line_text = "BANG BANG BANG. The lock on the door buckles, but it does not give way."
+line_id = 4
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

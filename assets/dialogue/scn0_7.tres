@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://dw3k5iaghgunv"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_6sucv"]
+
+[resource]
+script = ExtResource("1_6sucv")
+line_text = "The runes flare into their fiery life. In the long shadows they cast, you feel the darkness gain presence."
+line_id = 6
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://doxtoj6eie8ub"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_58jax"]
+
+[resource]
+script = ExtResource("1_58jax")
+line_text = "A message preview opens at the bottom of the screen. It’s from the manager, Sutter."
+trigger = 2
+scene_id = 1
+line_id = 1
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

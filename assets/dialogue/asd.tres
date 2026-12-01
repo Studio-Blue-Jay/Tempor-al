@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://bj0rmwfl3novo"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_wnl70"]
+
+[resource]
+script = ExtResource("1_wnl70")
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"
