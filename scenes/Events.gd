@@ -15,3 +15,5 @@ signal end_room_change()                 # emit when screen is uncovered
 signal bad_input()                       # emit on invalid key or mouse button
 signal game_over()                       # fail end state
 signal victory()                         # successful end state
+signal start_game()                      # main menu sends to start game
+signal return_main_menu()                # game sends to return to main menu

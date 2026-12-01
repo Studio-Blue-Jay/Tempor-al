@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://dcj405megilb7" path="res://scenes/highlight.tscn" id="21_vxglm"]
 [ext_resource type="AudioStream" uid="uid://b3yfumppnvt0s" path="res://assets/audio/Computer-Mouse-Computer-Mouse-Enter-Key-Click_GEN-HD3-33882.wav" id="22_tel4y"]
 [ext_resource type="AudioStream" uid="uid://capb26njf0y55" path="res://assets/audio/Elements_Doubles 01.wav" id="23_qkpxi"]
+[ext_resource type="PackedScene" uid="uid://ci0al5s31d58d" path="res://scenes/main_menu.tscn" id="30_fv21b"]
 
 [sub_resource type="Animation" id="Animation_sugp2"]
 resource_name = "RESET"
@@ -509,3 +510,5 @@ layer = 2
 visible = false
 
 [node name="TransitionAnimation" parent="." unique_id=145409278 instance=ExtResource("3_o6xl0")]
+
+[node name="Main Menu" parent="." unique_id=460215214 instance=ExtResource("30_fv21b")]
