@@ -280,9 +280,6 @@ _data = {
 
 [node name="World" type="Node2D" unique_id=411623420]
 script = ExtResource("1_o5qli")
-sequence_length_1 = 1
-sequence_length_2 = 2
-sequence_length_3 = 2
 
 [node name="SFXBus" type="AudioStreamPlayer2D" parent="." unique_id=2102033205]
 unique_name_in_owner = true
