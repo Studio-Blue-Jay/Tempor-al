@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://b0qdeqp6w58xd"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_x5tt4"]
+
+[resource]
+script = ExtResource("1_x5tt4")
+line_text = "“Perfect… perfect… must be perfect…”"
+line_id = 1
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

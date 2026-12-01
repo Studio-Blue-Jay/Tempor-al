@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://c824bu3hyujxq"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_4qu4k"]
+
+[resource]
+script = ExtResource("1_4qu4k")
+line_text = "The steel bar of the door rattles as a great force strikes it from the other side."
+line_id = 6
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

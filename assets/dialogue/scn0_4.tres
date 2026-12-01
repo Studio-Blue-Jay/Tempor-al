@@ -6,5 +6,5 @@
 script = ExtResource("2_bq3mg")
 line_text = "\"Anál nathrach, orth’ bháis’s bethad, do chél dénmha.\""
 trigger = 3
-line_id = 3
+line_id = 11
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

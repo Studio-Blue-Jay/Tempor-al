@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://dfsm1w17tk65v"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_aqoly"]
+
+[resource]
+script = ExtResource("1_aqoly")
+line_text = "The noise is drowned out by the chant in your mind."
+scene_id = 2
+line_id = 15
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

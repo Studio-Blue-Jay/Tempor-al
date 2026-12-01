@@ -6,5 +6,5 @@
 script = ExtResource("2_n33bd")
 line_text = "You will have limited time for each sequence. Failure could result in needing to repeat the sequence, the entire process, or worse..."
 trigger = 3
-line_id = 1
+line_id = 9
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

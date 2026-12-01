@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://b5jvh2x1fc2sb"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_kt476"]
+
+[resource]
+script = ExtResource("1_kt476")
+line_text = "You enter the last command. Checking the log, all traces of your inclusions are wiped. "
+scene_id = 1
+line_id = 18
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://3cwyswhhlog3"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_sspoa"]
+
+[resource]
+script = ExtResource("1_sspoa")
+line_text = "You know they will be there, hidden. Ready to be awakened when the time is right.
+"
+scene_id = 1
+line_id = 19
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

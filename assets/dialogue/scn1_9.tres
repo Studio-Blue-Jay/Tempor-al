@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://byelfho02ykv4"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_rsviu"]
+
+[resource]
+script = ExtResource("1_rsviu")
+line_text = "\"Dark star... dark beast... dark, dark...\""
+scene_id = 1
+line_id = 15
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

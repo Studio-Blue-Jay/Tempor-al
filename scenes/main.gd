@@ -81,6 +81,7 @@ func _transition_state():
 		if input_event_queue.size() == 0:
 			gamestate = GameState.DIALOGUE
 			pause_input_sequence()
+			advance_dialogue()
 
 	elif gamestate == GameState.DIALOGUE:
 		var trigger = dialogue_module.get_next_dialogue_trigger()
@@ -127,9 +128,10 @@ func _unhandled_input(event: InputEvent):
 			Events.bad_input.emit()
 			press_key("MB") # TODO: haven't added mouse buttons yet
 	elif gamestate == GameState.DIALOGUE:
-		if !input_paused and (event is InputEventKey
-		or (event is InputEventMouseButton && event.is_pressed() && !event.is_echo())):
+		if !input_paused and (event is InputEventMouseButton && event.is_pressed() && !event.is_echo()):
 			advance_dialogue()
+		elif input_paused and (event is InputEventMouseButton && event.is_pressed() && !event.is_echo()):
+			Events.skip_text.emit()
 		elif event.is_action_pressed("ui_cancel"):
 			$Menu.open()
 

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://bvcq3bihspq8c"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_s3t0h"]
+
+[resource]
+script = ExtResource("1_s3t0h")
+line_text = "You review the code you've written. The words are unknown, the commands unclear. You don't know who wrote this with your hands, but it wasn't you."
+scene_id = 1
+line_id = 12
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://bbfc8mcmfxpt"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_xbr7o"]
+
+[resource]
+script = ExtResource("1_xbr7o")
+line_text = "The last thing you see in this present moment is the horror on your coworkers faces. And then, suddenly, the darkness is all around you."
+trigger = 2
+scene_id = 1
+line_id = 22
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

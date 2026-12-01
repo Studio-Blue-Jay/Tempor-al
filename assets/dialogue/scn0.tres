@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_q6miq")
 line_text = "TUTORIAL: Type in the keys as they appear lit up, and press SHIFT to confirm the sequence. "
+line_id = 8
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

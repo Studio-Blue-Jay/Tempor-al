@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://2hwxw2ekgaff"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_rfwce"]
+
+[resource]
+script = ExtResource("1_rfwce")
+line_text = "A few more pain pills later, and you’re back to straining your eyes at the screen."
+trigger = 3
+scene_id = 1
+line_id = 6
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

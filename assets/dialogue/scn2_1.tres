@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://cuib4eleghg5b"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_7njg4"]
+
+[resource]
+script = ExtResource("1_7njg4")
+line_text = "Your station within the ship is ablare with sirens and emergency lights. Techs run to and fro across the deck.
+"
+scene_id = 2
+line_id = 1
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

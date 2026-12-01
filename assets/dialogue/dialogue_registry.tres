@@ -14,20 +14,80 @@ _scan_rulesets = Array[Dictionary]([{
 &"scan_regex_include": ""
 }])
 _uids_to_string_ids = Dictionary[StringName, StringName]({
+&"uid://01l1nearqywe": &"scn1_14",
+&"uid://06ilx4nwrsm": &"scn1_7",
+&"uid://2hwxw2ekgaff": &"scn1_16",
+&"uid://3cwyswhhlog3": &"scn1_18",
 &"uid://5a3k4wxdjn2v": &"scn0_5",
 &"uid://72lj15tqcbo4": &"scn0",
+&"uid://8go0exdit830": &"scn0_intro_6",
+&"uid://b0qdeqp6w58xd": &"scn0_intro_2",
+&"uid://b2nufwqfyt7yx": &"scn2_13",
+&"uid://b5jvh2x1fc2sb": &"scn1_17",
+&"uid://b6do4iv4c5h3h": &"scn1_4",
+&"uid://b76ejt7rb5o7d": &"scn1_8",
+&"uid://b7eq6jnm7tdnq": &"scn1_13",
+&"uid://bacv12stgu24r": &"scn0_intro_4",
+&"uid://baw6solonq3ip": &"scn0_outro",
+&"uid://bbfc8mcmfxpt": &"scn1_20",
+&"uid://bbgrdef0xdwom": &"scn2_8",
+&"uid://bcd8vhxn4saeu": &"scn2_4",
+&"uid://bcfimkp4ca3wv": &"scn1_5",
+&"uid://bf20uh6os57sa": &"scn0_outro_3",
 &"uid://bfxcklbw81tss": &"scn0_4",
 &"uid://bg2tsg4vjjhio": &"scn0_3",
 &"uid://bh4na63luor7k": &"scn0_8",
+&"uid://bjf3j5ndtwuka": &"scn0_intro_5",
+&"uid://bl0kfmlfvwatq": &"scn2_outro_7",
+&"uid://bmc1aj1pgjt6l": &"scn1_3",
+&"uid://bnrcs38splqu5": &"scn2_16",
+&"uid://btwxs27y38i8a": &"scn1_15",
+&"uid://bvcq3bihspq8c": &"scn1_6",
+&"uid://bvjruv0iwvu3r": &"scn0_intro_3",
+&"uid://bwessionw81p4": &"scn1_90",
+&"uid://byelfho02ykv4": &"scn1_9",
+&"uid://bytirlcycek3d": &"scn2_17",
+&"uid://c0kefjea5vv8t": &"scn0_outro_5",
+&"uid://c2x2lxfce6mo5": &"scn0_outro_2",
+&"uid://c32e7x4puolu4": &"scn1_12",
+&"uid://c38p4jv27fvyj": &"scn2_3",
 &"uid://c3mfb5k7ep1pl": &"scn2",
+&"uid://c824bu3hyujxq": &"scn0_intro_7",
+&"uid://c82rt8tdqeuvv": &"scn2_20",
+&"uid://c8yf2xxe3kk3y": &"scn1_1",
+&"uid://cbntdokditufc": &"scn2_5",
 &"uid://cg8trqmo2n675": &"scn2_2",
 &"uid://cjdfu36i04cqm": &"scn0_90",
+&"uid://cli40hd52w1p2": &"scn0_outro_4",
 &"uid://cmhwdp2nugah0": &"scn0_9",
+&"uid://coeq8ao7wmsoa": &"scn2_outro_2",
+&"uid://cuib4eleghg5b": &"scn2_1",
+&"uid://cwh4rfasq4lau": &"scn0_intro_8",
+&"uid://d1s6vo0v2apwy": &"scn2_7",
+&"uid://dalqtagbvmeh2": &"scn1_22",
 &"uid://dc7a7xo8qmsgx": &"scn1",
+&"uid://dfsm1w17tk65v": &"scn2_6",
+&"uid://dhvakrng56lb5": &"scn2_19",
+&"uid://dhxc0nob3j33a": &"scn2_90",
+&"uid://djcr5uyma634t": &"scn1_19",
+&"uid://dmdbbpcnclo2d": &"scn2_outro_5",
 &"uid://dmsdws3xnjiuj": &"scn0_6",
+&"uid://dnpmen5kusrjq": &"scn2_outro_4",
 &"uid://doxtoj6eie8ub": &"scn1_2",
+&"uid://dr1ruks42akxl": &"scn0_intro",
+&"uid://drer6e85ls8aw": &"scn2_outro_3",
+&"uid://dtqx6h56tdahr": &"scn2_12",
+&"uid://dusdeiqkseumc": &"scn2_15",
+&"uid://dvkvr0poa3j3j": &"scn2_outro",
 &"uid://dw3k5iaghgunv": &"scn0_7",
-&"uid://v3vc0gils86f": &"scn0_2"
+&"uid://jgsd8r3us61": &"scn1_91",
+&"uid://lwrnquudouu": &"scn2_9",
+&"uid://ncj6i8cxfoip": &"scn2_18",
+&"uid://owuyogxsfcek": &"scn2_outro_6",
+&"uid://rtbhgex3e3mw": &"scn1_23",
+&"uid://u01qgc6jdxfx": &"scn2_91",
+&"uid://v3vc0gils86f": &"scn0_2",
+&"uid://yr4xvi4j7lig": &"scn2_14"
 })
 _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"scn0": &"uid://72lj15tqcbo4",
@@ -40,46 +100,202 @@ _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"scn0_8": &"uid://bh4na63luor7k",
 &"scn0_9": &"uid://cmhwdp2nugah0",
 &"scn0_90": &"uid://cjdfu36i04cqm",
+&"scn0_intro": &"uid://dr1ruks42akxl",
+&"scn0_intro_2": &"uid://b0qdeqp6w58xd",
+&"scn0_intro_3": &"uid://bvjruv0iwvu3r",
+&"scn0_intro_4": &"uid://bacv12stgu24r",
+&"scn0_intro_5": &"uid://bjf3j5ndtwuka",
+&"scn0_intro_6": &"uid://8go0exdit830",
+&"scn0_intro_7": &"uid://c824bu3hyujxq",
+&"scn0_intro_8": &"uid://cwh4rfasq4lau",
+&"scn0_outro": &"uid://baw6solonq3ip",
+&"scn0_outro_2": &"uid://c2x2lxfce6mo5",
+&"scn0_outro_3": &"uid://bf20uh6os57sa",
+&"scn0_outro_4": &"uid://cli40hd52w1p2",
+&"scn0_outro_5": &"uid://c0kefjea5vv8t",
 &"scn1": &"uid://dc7a7xo8qmsgx",
+&"scn1_1": &"uid://c8yf2xxe3kk3y",
+&"scn1_12": &"uid://c32e7x4puolu4",
+&"scn1_13": &"uid://b7eq6jnm7tdnq",
+&"scn1_14": &"uid://01l1nearqywe",
+&"scn1_15": &"uid://btwxs27y38i8a",
+&"scn1_16": &"uid://2hwxw2ekgaff",
+&"scn1_17": &"uid://b5jvh2x1fc2sb",
+&"scn1_18": &"uid://3cwyswhhlog3",
+&"scn1_19": &"uid://djcr5uyma634t",
 &"scn1_2": &"uid://doxtoj6eie8ub",
+&"scn1_20": &"uid://bbfc8mcmfxpt",
+&"scn1_22": &"uid://dalqtagbvmeh2",
+&"scn1_23": &"uid://rtbhgex3e3mw",
+&"scn1_3": &"uid://bmc1aj1pgjt6l",
+&"scn1_4": &"uid://b6do4iv4c5h3h",
+&"scn1_5": &"uid://bcfimkp4ca3wv",
+&"scn1_6": &"uid://bvcq3bihspq8c",
+&"scn1_7": &"uid://06ilx4nwrsm",
+&"scn1_8": &"uid://b76ejt7rb5o7d",
+&"scn1_9": &"uid://byelfho02ykv4",
+&"scn1_90": &"uid://bwessionw81p4",
+&"scn1_91": &"uid://jgsd8r3us61",
 &"scn2": &"uid://c3mfb5k7ep1pl",
-&"scn2_2": &"uid://cg8trqmo2n675"
+&"scn2_1": &"uid://cuib4eleghg5b",
+&"scn2_12": &"uid://dtqx6h56tdahr",
+&"scn2_13": &"uid://b2nufwqfyt7yx",
+&"scn2_14": &"uid://yr4xvi4j7lig",
+&"scn2_15": &"uid://dusdeiqkseumc",
+&"scn2_16": &"uid://bnrcs38splqu5",
+&"scn2_17": &"uid://bytirlcycek3d",
+&"scn2_18": &"uid://ncj6i8cxfoip",
+&"scn2_19": &"uid://dhvakrng56lb5",
+&"scn2_2": &"uid://cg8trqmo2n675",
+&"scn2_20": &"uid://c82rt8tdqeuvv",
+&"scn2_3": &"uid://c38p4jv27fvyj",
+&"scn2_4": &"uid://bcd8vhxn4saeu",
+&"scn2_5": &"uid://cbntdokditufc",
+&"scn2_6": &"uid://dfsm1w17tk65v",
+&"scn2_7": &"uid://d1s6vo0v2apwy",
+&"scn2_8": &"uid://bbgrdef0xdwom",
+&"scn2_9": &"uid://lwrnquudouu",
+&"scn2_90": &"uid://dhxc0nob3j33a",
+&"scn2_91": &"uid://u01qgc6jdxfx",
+&"scn2_outro": &"uid://dvkvr0poa3j3j",
+&"scn2_outro_2": &"uid://coeq8ao7wmsoa",
+&"scn2_outro_3": &"uid://drer6e85ls8aw",
+&"scn2_outro_4": &"uid://dnpmen5kusrjq",
+&"scn2_outro_5": &"uid://dmdbbpcnclo2d",
+&"scn2_outro_6": &"uid://owuyogxsfcek",
+&"scn2_outro_7": &"uid://bl0kfmlfvwatq"
 })
 _property_index = Dictionary[StringName, Dictionary]({
 &"line_id": {
 0: {
-&"scn0": true,
+&"scn0_intro": true,
 &"scn1": true,
 &"scn2": true
 },
 1: {
-&"scn0_2": true,
-&"scn1_2": true,
-&"scn2_2": true
+&"scn0_intro_2": true,
+&"scn1_1": true,
+&"scn2_1": true
 },
 2: {
-&"scn0_3": true
+&"scn0_intro_3": true,
+&"scn1_12": true,
+&"scn2_12": true
 },
 3: {
-&"scn0_4": true
+&"scn0_intro_4": true,
+&"scn1_13": true,
+&"scn2_13": true
 },
 4: {
-&"scn0_5": true
+&"scn0_intro_5": true,
+&"scn1_14": true,
+&"scn2_14": true
 },
 5: {
-&"scn0_6": true
+&"scn0_intro_6": true,
+&"scn1_15": true,
+&"scn2_15": true
 },
 6: {
-&"scn0_7": true
+&"scn0_intro_7": true,
+&"scn1_16": true,
+&"scn2_16": true
 },
 7: {
-&"scn0_8": true
+&"scn0_intro_8": true,
+&"scn1_22": true,
+&"scn2_17": true
 },
 8: {
-&"scn0_9": true
+&"scn0": true,
+&"scn1_23": true,
+&"scn2_18": true
 },
 9: {
-&"scn0_90": true
+&"scn0_2": true,
+&"scn1_3": true,
+&"scn2_19": true
+},
+10: {
+&"scn0_3": true,
+&"scn1_4": true,
+&"scn2_2": true
+},
+11: {
+&"scn0_4": true,
+&"scn1_5": true,
+&"scn2_20": true
+},
+12: {
+&"scn0_5": true,
+&"scn1_6": true,
+&"scn2_3": true
+},
+13: {
+&"scn0_6": true,
+&"scn1_7": true,
+&"scn2_4": true
+},
+14: {
+&"scn0_7": true,
+&"scn1_8": true,
+&"scn2_5": true
+},
+15: {
+&"scn0_8": true,
+&"scn1_9": true,
+&"scn2_6": true
+},
+16: {
+&"scn0_9": true,
+&"scn1_90": true,
+&"scn2_7": true
+},
+17: {
+&"scn0_90": true,
+&"scn1_91": true,
+&"scn2_8": true
+},
+18: {
+&"scn0_outro": true,
+&"scn1_17": true,
+&"scn2_9": true
+},
+19: {
+&"scn0_outro_2": true,
+&"scn1_18": true,
+&"scn2_90": true
+},
+20: {
+&"scn0_outro_3": true,
+&"scn1_19": true,
+&"scn2_91": true
+},
+21: {
+&"scn0_outro_4": true,
+&"scn1_2": true,
+&"scn2_outro": true
+},
+22: {
+&"scn0_outro_5": true,
+&"scn1_20": true,
+&"scn2_outro_2": true
+},
+23: {
+&"scn2_outro_3": true
+},
+24: {
+&"scn2_outro_4": true
+},
+25: {
+&"scn2_outro_5": true
+},
+26: {
+&"scn2_outro_6": true
+},
+27: {
+&"scn2_outro_7": true
 }
 },
 &"scene_id": {
@@ -93,15 +309,75 @@ _property_index = Dictionary[StringName, Dictionary]({
 &"scn0_7": true,
 &"scn0_8": true,
 &"scn0_9": true,
-&"scn0_90": true
+&"scn0_90": true,
+&"scn0_intro": true,
+&"scn0_intro_2": true,
+&"scn0_intro_3": true,
+&"scn0_intro_4": true,
+&"scn0_intro_5": true,
+&"scn0_intro_6": true,
+&"scn0_intro_7": true,
+&"scn0_intro_8": true,
+&"scn0_outro": true,
+&"scn0_outro_2": true,
+&"scn0_outro_3": true,
+&"scn0_outro_4": true,
+&"scn0_outro_5": true
 },
 1: {
 &"scn1": true,
-&"scn1_2": true
+&"scn1_1": true,
+&"scn1_12": true,
+&"scn1_13": true,
+&"scn1_14": true,
+&"scn1_15": true,
+&"scn1_16": true,
+&"scn1_17": true,
+&"scn1_18": true,
+&"scn1_19": true,
+&"scn1_2": true,
+&"scn1_20": true,
+&"scn1_22": true,
+&"scn1_23": true,
+&"scn1_3": true,
+&"scn1_4": true,
+&"scn1_5": true,
+&"scn1_6": true,
+&"scn1_7": true,
+&"scn1_8": true,
+&"scn1_9": true,
+&"scn1_90": true,
+&"scn1_91": true
 },
 2: {
 &"scn2": true,
-&"scn2_2": true
+&"scn2_1": true,
+&"scn2_12": true,
+&"scn2_13": true,
+&"scn2_14": true,
+&"scn2_15": true,
+&"scn2_16": true,
+&"scn2_17": true,
+&"scn2_18": true,
+&"scn2_19": true,
+&"scn2_2": true,
+&"scn2_20": true,
+&"scn2_3": true,
+&"scn2_4": true,
+&"scn2_5": true,
+&"scn2_6": true,
+&"scn2_7": true,
+&"scn2_8": true,
+&"scn2_9": true,
+&"scn2_90": true,
+&"scn2_91": true,
+&"scn2_outro": true,
+&"scn2_outro_2": true,
+&"scn2_outro_3": true,
+&"scn2_outro_4": true,
+&"scn2_outro_5": true,
+&"scn2_outro_6": true,
+&"scn2_outro_7": true
 }
 }
 })

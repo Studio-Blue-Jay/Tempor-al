@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_u4tsj")
-line_text = "The terminal lights up your dingy cubicle. A queue of code tasks sit in your program’s to-do list.
+line_text = "BEEP BEEP BEEP.
 "
 scene_id = 1
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

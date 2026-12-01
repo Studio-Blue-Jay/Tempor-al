@@ -51,4 +51,4 @@ func set_background(bg: Background):
 		Background.WIN: # win
 			background = transition_background_win
 	%Panel.material.set_shader_parameter("image", background)
-
+	

@@ -437,7 +437,7 @@ position = Vector2(119, 246)
 
 [node name="CaptionPanel" parent="." unique_id=2106379492 instance=ExtResource("3_sugp2")]
 script = ExtResource("4_jyhfs")
-textSpeed = 0.8
+textSpeed = 0.05
 
 [node name="GameOver" parent="." unique_id=1351605402 instance=ExtResource("17_dp3eg")]
 visible = false

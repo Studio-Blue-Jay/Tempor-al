@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_58jax")
-line_text = "A message preview opens at the bottom of the screen. It’s from the manager, Sutter."
-trigger = 2
+line_text = "A security officer walks past your deck. You walk up behind him, and rip his gun from the holster.
+"
 scene_id = 1
-line_id = 1
+line_id = 21
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

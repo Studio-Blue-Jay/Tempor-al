@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://btwxs27y38i8a"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_xk81j"]
+
+[resource]
+script = ExtResource("1_xk81j")
+line_text = "“Like that’s my damn fault… fine.”"
+scene_id = 1
+line_id = 5
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"
