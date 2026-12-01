@@ -48,6 +48,7 @@ var dialogue_module := DialogueModule.new()
 var press_key_tween: Tween = null
 var key_positions := KeyPositions.new()
 var gamestate := GameState.MENU
+var easy_mode = true
 
 enum GameState {
 	MENU,
@@ -56,6 +57,13 @@ enum GameState {
 	DIALOGUE,
 	KEY_INPUT_SEQUENCE,
 }
+
+func _toggle_easy_mode():
+	easy_mode = !easy_mode
+	if easy_mode and gamestate == GameState.KEY_INPUT_SEQUENCE:
+		%KeyLabel.set_visible(true)
+	else:
+		%KeyLabel.set_visible(false)
 
 func _ready() -> void:
 	add_child(key_positions)
@@ -68,9 +76,13 @@ func _ready() -> void:
 	Events.game_over.connect(_game_over)
 	Events.victory.connect(_victory)
 	Events.start_game.connect(_start_room)
+	Events.toggle_easy_mode.connect(_toggle_easy_mode)
+	_toggle_easy_mode()
 
 func _start_room(): # title screen will call this to start the game
 	input_event_queue = []
+	dialogue_module.empty_lines()
+	dialogue_module.retrieve_lines_from_registry(scene_id)
 	%PlayerHand/Pointer.position = pointer_positions[scene_id]
 	# set room 1 nodes visible, others invisible
 	for group in room_groups:
@@ -81,6 +93,7 @@ func _start_room(): # title screen will call this to start the game
 	Events.start_audio.emit(room_music[scene_id])
 	gamestate = GameState.DIALOGUE
 	advance_dialogue()
+	
 
 func _transition_state():
 	if gamestate == GameState.KEY_INPUT_SEQUENCE:
@@ -173,9 +186,9 @@ func init_input_event_queue():
 		var i = rng.randi_range(0, len(alphas) - 1)
 		input_event_queue.append(alphas[i])
 	# TODO: all spots with KeyLabel.text should use a prettier method to indicate which key to press
-	print(input_event_queue)
 	%KeyLabel.set_text(input_event_queue.back())
-	%KeyLabel.set_visible(true)
+	if easy_mode:
+		%KeyLabel.set_visible(true)
 	%Highlight.set_position(key_positions.get_position(input_event_queue.back(), scene_id))
 
 	%DeathTimer.resume()
@@ -237,10 +250,7 @@ func _next_room():
 		scene_id = 0
 		return
 	Events.start_room_change.emit(scene_id)
-
-	await Events.mid_room_change
-	dialogue_module.empty_lines()
-	dialogue_module.retrieve_lines_from_registry(scene_id)
+	await Events.mid_room_change		
 	%PlayerHand/Pointer.position = pointer_positions[scene_id]
 	for group in room_groups:
 		for node in get_tree().get_nodes_in_group(group):

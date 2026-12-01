@@ -372,9 +372,11 @@ texture = ExtResource("2_0wfyh")
 
 [node name="KeyLabel" type="Node2D" parent="Persistent" unique_id=270459193]
 unique_name_in_owner = true
+visible = false
 script = ExtResource("7_2wyq8")
 
 [node name="Room1" type="Label" parent="Persistent/KeyLabel" unique_id=1300047762 groups=["Room1"]]
+visible = false
 offset_left = 677.0
 offset_top = 76.0
 offset_right = 717.0
@@ -383,6 +385,7 @@ theme = ExtResource("20_gqmmt")
 theme_override_font_sizes/font_size = 48
 
 [node name="Room2" type="Label" parent="Persistent/KeyLabel" unique_id=693274549 groups=["Room2"]]
+visible = false
 offset_left = 543.0
 offset_top = 193.0
 offset_right = 583.0
@@ -391,6 +394,7 @@ theme = ExtResource("20_gqmmt")
 theme_override_font_sizes/font_size = 48
 
 [node name="Room3" type="Label" parent="Persistent/KeyLabel" unique_id=1129666182 groups=["Room3"]]
+visible = false
 offset_left = 260.0
 offset_top = 31.0
 offset_right = 300.0

@@ -108,13 +108,27 @@ theme = ExtResource("3_con2f")
 max_value = 1.0
 step = 0.01
 
+[node name="EasyMode" type="Button" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio" unique_id=1911318995]
+layout_mode = 2
+theme = ExtResource("2_vjb58")
+theme_override_constants/h_separation = 10
+text = "Toggle Easy Mode On/Off"
+
 [node name="BackToGame" type="Button" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio" unique_id=220349607]
 layout_mode = 2
 theme = ExtResource("2_vjb58")
 theme_override_constants/h_separation = 10
 text = "Back to Game"
 
+[node name="QuitGame" type="Button" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio" unique_id=589875860]
+layout_mode = 2
+theme = ExtResource("2_vjb58")
+theme_override_constants/h_separation = 10
+text = "Quit Game"
+
 [connection signal="drag_ended" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer/MasterVol" to="." method="_on_master_vol_drag_ended"]
 [connection signal="drag_ended" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer/MusicVol" to="." method="_on_music_vol_drag_ended"]
 [connection signal="drag_ended" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer/SFXVol" to="." method="_on_sfx_vol_drag_ended"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/EasyMode" to="." method="_on_easy_mode_pressed"]
 [connection signal="pressed" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/BackToGame" to="." method="_on_back_to_game_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/QuitGame" to="." method="_on_quit_game_pressed"]
