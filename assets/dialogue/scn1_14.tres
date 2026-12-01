@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_oqxq5")
-line_text = "Your temples flair, your fingers twitch. The migraine you’ve been fighting all day is getting worse."
+line_text = "Your temples flare, your fingers twitch. The migraine you’ve been fighting all day is getting worse."
 scene_id = 1
 line_id = 4
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

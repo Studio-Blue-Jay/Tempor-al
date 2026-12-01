@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://d37qik6cn15dl"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_sis22"]
+
+[resource]
+script = ExtResource("1_sis22")
+line_text = "\"Alright, John, that's it. Security's coming to your desk.\"
+
+As you work to enter the code within the code, security forcibly pulls you away from your desk. The mystery of the words will forever elude you, in the dark."
+scene_id = 1
+line_id = 2
+is_failure_line = true
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

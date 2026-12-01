@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://d2psyi8r7qf8i"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_w8qxi"]
+
+[resource]
+script = ExtResource("1_w8qxi")
+line_text = "\"Damn it all! Do not forsake me, master!\""
+line_id = 1
+is_failure_line = true
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

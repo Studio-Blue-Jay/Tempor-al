@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://d1n0vlixbphbk"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_k3jeu"]
+
+[resource]
+script = ExtResource("1_k3jeu")
+line_text = "A flurry of messages come in from your manager.
+
+\"John, what the hell is going on!? You need to start this whole thing over.\"
+\"Screw it up again, and I'm pulling you.\""
+scene_id = 1
+line_id = 1
+is_failure_line = true
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"
