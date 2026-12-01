@@ -96,11 +96,11 @@ theme = ExtResource("3_con2f")
 max_value = 1.0
 step = 0.01
 
-[node name="Narrator" type="Label" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer" unique_id=284487924]
+[node name="SFX" type="Label" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer" unique_id=284487924]
 layout_mode = 2
 text = "Sound Effects"
 
-[node name="NarratorVol" type="HSlider" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer" unique_id=2009367158]
+[node name="SFXVol" type="HSlider" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer" unique_id=2009367158]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 23)
 layout_mode = 2
@@ -116,5 +116,5 @@ text = "Back to Game"
 
 [connection signal="drag_ended" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer/MasterVol" to="." method="_on_master_vol_drag_ended"]
 [connection signal="drag_ended" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer/MusicVol" to="." method="_on_music_vol_drag_ended"]
-[connection signal="drag_ended" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer/NarratorVol" to="." method="_on_narrator_vol_drag_ended"]
+[connection signal="drag_ended" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/GridContainer/SFXVol" to="." method="_on_sfx_vol_drag_ended"]
 [connection signal="pressed" from="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio/BackToGame" to="." method="_on_back_to_game_pressed"]
