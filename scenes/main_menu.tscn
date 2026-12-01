@@ -72,6 +72,9 @@ theme_override_font_sizes/font_size = 48
 text = "Tempor+al"
 horizontal_alignment = 1
 
+[node name="Label3" type="Label" parent="MenuPanel/CenterContainer/VBoxContainer" unique_id=886828995]
+layout_mode = 2
+
 [node name="Label2" type="Label" parent="MenuPanel/CenterContainer/VBoxContainer" unique_id=13476648]
 layout_mode = 2
 offset_transform_enabled = true
@@ -81,6 +84,9 @@ horizontal_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MenuPanel/CenterContainer/VBoxContainer/Label2" unique_id=1298205243]
 libraries/ = SubResource("AnimationLibrary_irg28")
 autoplay = &"float_text"
+
+[node name="Label4" type="Label" parent="MenuPanel/CenterContainer/VBoxContainer" unique_id=1256883934]
+layout_mode = 2
 
 [node name="Start Game" type="Button" parent="MenuPanel/CenterContainer/VBoxContainer" unique_id=2053548691]
 layout_mode = 2
