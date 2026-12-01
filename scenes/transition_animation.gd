@@ -24,12 +24,13 @@ func _ready() -> void:
 	Events.mid_room_change.connect(_transition_out)
 	set_background(0)
 
+
 func _transition_in(transition_bg_id):
 	# if tween != null: tween.kill()
+	set_background(transition_bg_id)
 	tween = get_tree().create_tween()
 	tween.tween_property(%Panel, "custom_minimum_size", Vector2(1400, 1400), transition_in_time)
 	tween.tween_callback(Events.mid_room_change.emit)
-	
 
 func _transition_out():
 	# if tween != null: tween.kill()
@@ -52,4 +53,3 @@ func set_background(bg: Background):
 		Background.WIN: # win
 			background = transition_background_win
 	%Panel.material.set_shader_parameter("image", background)
-	

@@ -156,7 +156,7 @@ func get_key_str(event: InputEventKey) -> String:
 
 func init_input_event_queue():
 	input_event_queue.append("Shift")
-	%SFXBus.stream = room_sfx[scene_id]
+	set_press_key_audio()
 	var sequence_length = 0
 	match scene_id:
 		0:
@@ -189,7 +189,6 @@ func pause_input_sequence():
 func press_key(key_str: String):
 	%PlayerHand/AnimationPlayer.stop()
 	%PlayerHand/AnimationPlayer.play("press_key")
-	# TODO: sync audio cue in press_key_animation
 
 	var anim_duration = %PlayerHand/AnimationPlayer.current_animation_length
 	var to_key_duration = anim_duration * 0.3
@@ -202,6 +201,12 @@ func press_key(key_str: String):
 	press_key_tween.tween_property(%PlayerHand/Pointer, "position", key_pos, to_key_duration)
 	press_key_tween.tween_interval(hold_duration)
 	press_key_tween.tween_property(%PlayerHand/Pointer, "position", pointer_positions[scene_id], from_key_duration)
+
+func set_press_key_audio():
+	%PlayerHand/AnimationPlayer.get_animation("press_key").track_set_enabled(4, false)
+	%PlayerHand/AnimationPlayer.get_animation("press_key").track_set_enabled(5, false)
+	%PlayerHand/AnimationPlayer.get_animation("press_key").track_set_enabled(6, false)
+	%PlayerHand/AnimationPlayer.get_animation("press_key").track_set_enabled(4 + scene_id, true)
 
 func advance_dialogue():
 	input_paused = true
@@ -219,15 +224,15 @@ func _next_room():
 	gamestate = GameState.TRANSITION
 	%DeathTimer.pause()
 	%KeyLabel.set_visible(false)
-
 	Events.end_audio.emit()
-	Events.start_room_change.emit(scene_id+1)
-	await Events.mid_room_change
 
 	scene_id += 1
 	if scene_id >= room_groups.size():
 		Events.victory.emit()
 		return
+	Events.start_room_change.emit(scene_id)
+
+	await Events.mid_room_change
 	dialogue_module.empty_lines()
 	dialogue_module.retrieve_lines_from_registry(scene_id)
 	%PlayerHand/Pointer.position = pointer_positions[scene_id]
@@ -249,7 +254,7 @@ func _next_room():
 func _game_over():
 	gamestate = GameState.TRANSITION
 
-	Events.start_room_change.emit(4)
+	Events.start_room_change.emit(3)
 	await Events.mid_room_change
 
 	$GameOver.open()
