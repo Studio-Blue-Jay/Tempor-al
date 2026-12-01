@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_yr3mv")
-line_text = "Would be a lot easier if they just told us what we're doing here..."
+line_text = "\"Would be a lot easier if they just told us what we're doing here...\""
 scene_id = 1
 line_id = 8
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

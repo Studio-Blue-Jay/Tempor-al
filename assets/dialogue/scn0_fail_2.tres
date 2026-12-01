@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://bewpt606iojy2"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_jb1ss"]
+
+[resource]
+script = ExtResource("1_jb1ss")
+line_text = "The door breaks open. Cardinals in red descend upon you.
+
+
+You fight as hard as you can, but you are slain before the words can be finished. There is no darkness for you in death. Just the end."
+line_id = 2
+is_failure_line = true
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

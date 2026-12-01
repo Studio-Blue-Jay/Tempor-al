@@ -44,8 +44,9 @@ _data = {
 &"float_text": SubResource("Animation_v3hpu")
 }
 
-[node name="GameOver" type="CanvasLayer" unique_id=1351605402]
+[node name="GameOver" type="CanvasLayer" unique_id=1351605402 node_paths=PackedStringArray("text_label")]
 script = ExtResource("1_wqhvx")
+text_label = NodePath("PanelContainer/CenterContainer/VBoxContainer/Label2")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=495454926]
 anchors_preset = 15
@@ -72,11 +73,19 @@ text = "Game Over"
 horizontal_alignment = 1
 
 [node name="Label2" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1714844914]
+custom_maximum_size = Vector2(700, 150)
 layout_mode = 2
 offset_transform_enabled = true
-text = "Press any key to try again!"
+text = "You have failed."
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/CenterContainer/VBoxContainer/Label2" unique_id=222869745]
 libraries/ = SubResource("AnimationLibrary_irg28")
 autoplay = &"float_text"
+
+[node name="Label3" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=989079637]
+layout_mode = 2
+offset_transform_enabled = true
+text = "Press any key to try again"
+horizontal_alignment = 1

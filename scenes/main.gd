@@ -116,6 +116,7 @@ func _transition_state():
 				tween.tween_await(Events.end_text)
 			# else BEFORE
 			tween.tween_callback(Events.next_room.emit)
+			tween.tween_callback(dialogue_module.reset_failure_ctr)
 
 	elif gamestate == GameState.TRANSITION || gamestate == GameState.TRANSITION_WAITINPUT || gamestate == GameState.MENU:
 		# these states don't change when checked
@@ -247,6 +248,7 @@ func _next_room():
 	if scene_id > room_groups.size():
 		Events.start_room_change.emit(4)
 		Events.return_main_menu.emit()
+		dialogue_module.reset_failure_ctr()
 		scene_id = 0
 		return
 	Events.start_room_change.emit(scene_id)
@@ -272,7 +274,8 @@ func _game_over():
 
 	Events.start_room_change.emit(3)
 	await Events.mid_room_change
-
+	
+	$GameOver.set_dialogue_module(dialogue_module)
 	$GameOver.open()
 	scene_id = scene_id-1
 
