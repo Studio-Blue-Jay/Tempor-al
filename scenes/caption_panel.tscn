@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://3t1n4fcfnshk"]
 
 [ext_resource type="Theme" uid="uid://dw1r5r183ry3i" path="res://assets/themes/fontTheme1.tres" id="1_3v287"]
+[ext_resource type="FontFile" uid="uid://dnarc221peqm5" path="res://assets/themes/EagleLake-Regular.ttf" id="2_jndks"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnnho"]
 content_margin_left = 8.0
@@ -72,6 +73,8 @@ theme_override_constants/margin_right = 150
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("1_3v287")
+theme_override_fonts/normal_font = ExtResource("2_jndks")
+theme_override_font_sizes/normal_font_size = 20
 fit_content = true
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1694274989]

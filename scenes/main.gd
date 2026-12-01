@@ -91,6 +91,7 @@ func _start_room(): # title screen will call this to start the game
 	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		node.set_visible(true)
 	Events.start_audio.emit(room_music[scene_id])
+	Events.set_font.emit(scene_id)
 	gamestate = GameState.DIALOGUE
 	advance_dialogue()
 
