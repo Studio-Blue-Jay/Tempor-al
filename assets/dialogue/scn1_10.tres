@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://bwessionw81p4"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_rj3hn"]
+
+[resource]
+script = ExtResource("1_rj3hn")
+line_text = "Your hands reach for the keyboard. As pain becomes remembrance, your minds become one, and you work to put your spell into code."
+trigger = 3
+scene_id = 1
+line_id = 10
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

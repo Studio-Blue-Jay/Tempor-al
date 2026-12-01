@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://b76ejt7rb5o7d"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_ohqi6"]
+
+[resource]
+script = ExtResource("1_ohqi6")
+line_text = "The words crawl through your mind. You find yourself whispering them to yourself."
+scene_id = 1
+line_id = 8
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

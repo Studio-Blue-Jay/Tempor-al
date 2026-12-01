@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://c8yf2xxe3kk3y"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_h484h"]
+
+[resource]
+script = ExtResource("1_h484h")
+line_text = "You enter a few command lines into the code index. The instructions are vague, but you do your best."
+scene_id = 1
+line_id = 1
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

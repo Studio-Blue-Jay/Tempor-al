@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_pvgqi")
-line_text = "Your station within the ship is ablare with sirens and emergency lights. Techs run to and fro across the deck."
+line_text = "Your station within the ship is ablare with sirens and emergency lights. Techs run to and fro across the deck.
+"
+trigger = 3
 scene_id = 2
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"
