@@ -14,38 +14,94 @@ _scan_rulesets = Array[Dictionary]([{
 &"scan_regex_include": ""
 }])
 _uids_to_string_ids = Dictionary[StringName, StringName]({
-&"uid://0l6w6dv3baa0": &"ln2",
-&"uid://bd2t23d82e4of": &"ln1",
-&"uid://cpqhkt2t5j5qy": &"ln2_1",
-&"uid://drjkeiwfho6x": &"ln3_1"
+&"uid://5a3k4wxdjn2v": &"scn0_5",
+&"uid://72lj15tqcbo4": &"scn0",
+&"uid://bfxcklbw81tss": &"scn0_4",
+&"uid://bg2tsg4vjjhio": &"scn0_3",
+&"uid://bh4na63luor7k": &"scn0_8",
+&"uid://c3mfb5k7ep1pl": &"scn2",
+&"uid://cg8trqmo2n675": &"scn2_2",
+&"uid://cjdfu36i04cqm": &"scn0_90",
+&"uid://cmhwdp2nugah0": &"scn0_9",
+&"uid://dc7a7xo8qmsgx": &"scn1",
+&"uid://dmsdws3xnjiuj": &"scn0_6",
+&"uid://doxtoj6eie8ub": &"scn1_2",
+&"uid://dw3k5iaghgunv": &"scn0_7",
+&"uid://v3vc0gils86f": &"scn0_2"
 })
 _string_ids_to_uids = Dictionary[StringName, StringName]({
-&"ln1": &"uid://bd2t23d82e4of",
-&"ln2": &"uid://0l6w6dv3baa0",
-&"ln2_1": &"uid://cpqhkt2t5j5qy",
-&"ln3_1": &"uid://drjkeiwfho6x"
+&"scn0": &"uid://72lj15tqcbo4",
+&"scn0_2": &"uid://v3vc0gils86f",
+&"scn0_3": &"uid://bg2tsg4vjjhio",
+&"scn0_4": &"uid://bfxcklbw81tss",
+&"scn0_5": &"uid://5a3k4wxdjn2v",
+&"scn0_6": &"uid://dmsdws3xnjiuj",
+&"scn0_7": &"uid://dw3k5iaghgunv",
+&"scn0_8": &"uid://bh4na63luor7k",
+&"scn0_9": &"uid://cmhwdp2nugah0",
+&"scn0_90": &"uid://cjdfu36i04cqm",
+&"scn1": &"uid://dc7a7xo8qmsgx",
+&"scn1_2": &"uid://doxtoj6eie8ub",
+&"scn2": &"uid://c3mfb5k7ep1pl",
+&"scn2_2": &"uid://cg8trqmo2n675"
 })
 _property_index = Dictionary[StringName, Dictionary]({
 &"line_id": {
 0: {
-&"ln1": true,
-&"ln2_1": true,
-&"ln3_1": true
+&"scn0": true,
+&"scn1": true,
+&"scn2": true
 },
 1: {
-&"ln2": true
+&"scn0_2": true,
+&"scn1_2": true,
+&"scn2_2": true
+},
+2: {
+&"scn0_3": true
+},
+3: {
+&"scn0_4": true
+},
+4: {
+&"scn0_5": true
+},
+5: {
+&"scn0_6": true
+},
+6: {
+&"scn0_7": true
+},
+7: {
+&"scn0_8": true
+},
+8: {
+&"scn0_9": true
+},
+9: {
+&"scn0_90": true
 }
 },
 &"scene_id": {
 0: {
-&"ln1": true,
-&"ln2": true
+&"scn0": true,
+&"scn0_2": true,
+&"scn0_3": true,
+&"scn0_4": true,
+&"scn0_5": true,
+&"scn0_6": true,
+&"scn0_7": true,
+&"scn0_8": true,
+&"scn0_9": true,
+&"scn0_90": true
 },
 1: {
-&"ln2_1": true
+&"scn1": true,
+&"scn1_2": true
 },
 2: {
-&"ln3_1": true
+&"scn2": true,
+&"scn2_2": true
 }
 }
 })

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://bmc1aj1pgjt6l"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_762uy"]
+
+[resource]
+script = ExtResource("1_762uy")
+line_text = "\"Anál nathrach, orth’ bháis’s bethad, do chél dénmha.\""
+trigger = 3
+scene_id = 1
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"
