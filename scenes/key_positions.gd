@@ -55,7 +55,7 @@ var room_3_positions = {
 
 func get_position(key_str: String, scene_id: int) -> Vector2:
 	key_str = key_str.to_upper()
-	print_debug("getting key position for string ", key_str)
+	# print_debug("getting key position for string ", key_str)
 	match scene_id:
 		0:
 			if key_str.contains("SHIFT"):

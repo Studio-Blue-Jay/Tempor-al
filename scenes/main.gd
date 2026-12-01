@@ -81,7 +81,7 @@ func _transition_state():
 		if input_event_queue.size() == 0:
 			gamestate = GameState.DIALOGUE
 			pause_input_sequence()
-			
+
 	elif gamestate == GameState.DIALOGUE:
 		var trigger = dialogue_module.get_next_dialogue_trigger()
 		if trigger == DialogueLine.Trigger.SEQUENCE_START:
@@ -89,18 +89,18 @@ func _transition_state():
 			tween.tween_await(Events.end_text)
 			tween.tween_callback(init_input_event_queue)
 			tween.tween_callback(func(): gamestate = GameState.KEY_INPUT_SEQUENCE)
-		
+
 		elif trigger == DialogueLine.Trigger.AFTER || trigger == DialogueLine.Trigger.BEFORE:
 			var tween = get_tree().create_tween()
 			if trigger == DialogueLine.Trigger.AFTER:
 				tween.tween_await(Events.end_text)
 			# else BEFORE
 			tween.tween_callback(Events.next_room.emit)
-			
+
 	elif gamestate == GameState.TRANSITION || gamestate == GameState.TRANSITION_WAITINPUT || gamestate == GameState.MENU:
 		# these states don't change when checked
 		pass
-	
+
 func _unhandled_input(event: InputEvent):
 	# InputMap has "shift": Shift (latin equivalent)
 	# triggers main player action
@@ -109,9 +109,9 @@ func _unhandled_input(event: InputEvent):
 	elif gamestate == GameState.KEY_INPUT_SEQUENCE:
 		if event is InputEventKey:
 			if is_next_input_in_queue(event):
-		    %Highlight/AnimationPlayer.play("burst")
+				%Highlight/AnimationPlayer.play("burst")
 				input_event_queue.pop_back()
-				if input_event_queue.size() > 1:
+				if !input_event_queue.is_empty():
 					%KeyLabel.set_text(input_event_queue.back())
 					%Highlight.set_position(key_positions.get_position(input_event_queue.back(), scene_id))
 				else:
@@ -127,7 +127,7 @@ func _unhandled_input(event: InputEvent):
 			Events.bad_input.emit()
 			press_key("MB") # TODO: haven't added mouse buttons yet
 	elif gamestate == GameState.DIALOGUE:
-		if !input_paused and (event is InputEventKey 
+		if !input_paused and (event is InputEventKey
 		or (event is InputEventMouseButton && event.is_pressed() && !event.is_echo())):
 			advance_dialogue()
 		elif event.is_action_pressed("ui_cancel"):
@@ -175,6 +175,7 @@ func init_input_event_queue():
 func pause_input_sequence():
 	%KeyLabel.set_text("")
 	%KeyLabel.set_visible(false)
+	%Highlight.set_position(Vector2(-60, -60)) # offscreen
 	%DeathTimer.pause()
 
 func press_key(key_str: String):
@@ -208,7 +209,7 @@ func _next_room():
 	gamestate = GameState.TRANSITION
 	%DeathTimer.pause()
 	%KeyLabel.set_visible(false)
-	
+
 	Events.end_audio.emit()
 	Events.start_room_change.emit()
 	await Events.mid_room_change

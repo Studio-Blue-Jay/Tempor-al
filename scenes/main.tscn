@@ -230,7 +230,7 @@ _data = {
 
 [node name="World" type="Node2D" unique_id=411623420]
 script = ExtResource("1_o5qli")
-sequence_length_1 = 0
+sequence_length_1 = 1
 sequence_length_2 = 2
 sequence_length_3 = 2
 
@@ -339,6 +339,7 @@ theme_override_font_sizes/font_size = 48
 
 [node name="Highlight" parent="Persistent" unique_id=1934231558 instance=ExtResource("21_vxglm")]
 unique_name_in_owner = true
+position = Vector2(-60, -60)
 
 [node name="PlayerHand" type="Node2D" parent="Persistent" unique_id=791479490]
 unique_name_in_owner = true
