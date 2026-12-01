@@ -1,8 +1,9 @@
 extends CanvasLayer
-
+var click = load("res://assets/audio/Computer-Mouse-Computer-Mouse-Enter-Key-Click_GEN-HD3-33882.wav")
 
 func _ready():
-	close()
+	set_visible(false)
+	set_process_input(false)
 	var bus_idx = AudioServer.get_bus_index("Master")
 	%MasterVol.value = AudioServer.get_bus_volume_linear(bus_idx)
 	bus_idx = AudioServer.get_bus_index("Music")
@@ -49,4 +50,14 @@ func open():
 func close():
 	set_visible(false)
 	set_process_input(false)
+	Events.play_sfx.emit(click)
 	print_debug("menu close")
+
+
+func _on_easy_mode_pressed() -> void:
+	Events.play_sfx.emit(click)
+	Events.toggle_easy_mode.emit()
+
+func _on_quit_game_pressed() -> void:
+	Events.play_sfx.emit(click)
+	get_tree().quit()

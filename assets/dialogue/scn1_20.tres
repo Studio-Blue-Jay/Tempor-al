@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_xbr7o")
 line_text = "The last thing you see in this present moment is the horror on your coworkers faces. And then, suddenly, the darkness is all around you."
-trigger = 2
 scene_id = 1
 line_id = 22
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

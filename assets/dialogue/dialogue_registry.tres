@@ -45,6 +45,7 @@ _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://bvjruv0iwvu3r": &"scn0_intro_3",
 &"uid://bwessionw81p4": &"scn1_90",
 &"uid://byelfho02ykv4": &"scn1_9",
+&"uid://byovlhjvllsaf": &"scn2_outro_8",
 &"uid://bytirlcycek3d": &"scn2_17",
 &"uid://c0kefjea5vv8t": &"scn0_outro_5",
 &"uid://c2x2lxfce6mo5": &"scn0_outro_2",
@@ -61,6 +62,7 @@ _uids_to_string_ids = Dictionary[StringName, StringName]({
 &"uid://cli40hd52w1p2": &"scn0_outro_4",
 &"uid://cmhwdp2nugah0": &"scn0_9",
 &"uid://coeq8ao7wmsoa": &"scn2_outro_2",
+&"uid://cqdeh7tc2n36y": &"scn1_24",
 &"uid://cuib4eleghg5b": &"scn2_1",
 &"uid://cwh4rfasq4lau": &"scn0_intro_8",
 &"uid://d1s6vo0v2apwy": &"scn2_7",
@@ -127,6 +129,7 @@ _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"scn1_20": &"uid://bbfc8mcmfxpt",
 &"scn1_22": &"uid://dalqtagbvmeh2",
 &"scn1_23": &"uid://rtbhgex3e3mw",
+&"scn1_24": &"uid://cqdeh7tc2n36y",
 &"scn1_3": &"uid://bmc1aj1pgjt6l",
 &"scn1_4": &"uid://b6do4iv4c5h3h",
 &"scn1_5": &"uid://bcfimkp4ca3wv",
@@ -163,7 +166,8 @@ _string_ids_to_uids = Dictionary[StringName, StringName]({
 &"scn2_outro_4": &"uid://dnpmen5kusrjq",
 &"scn2_outro_5": &"uid://dmdbbpcnclo2d",
 &"scn2_outro_6": &"uid://owuyogxsfcek",
-&"scn2_outro_7": &"uid://bl0kfmlfvwatq"
+&"scn2_outro_7": &"uid://bl0kfmlfvwatq",
+&"scn2_outro_8": &"uid://byovlhjvllsaf"
 })
 _property_index = Dictionary[StringName, Dictionary]({
 &"line_id": {
@@ -283,6 +287,7 @@ _property_index = Dictionary[StringName, Dictionary]({
 &"scn2_outro_2": true
 },
 23: {
+&"scn1_24": true,
 &"scn2_outro_3": true
 },
 24: {
@@ -296,6 +301,9 @@ _property_index = Dictionary[StringName, Dictionary]({
 },
 27: {
 &"scn2_outro_7": true
+},
+28: {
+&"scn2_outro_8": true
 }
 },
 &"scene_id": {
@@ -339,6 +347,7 @@ _property_index = Dictionary[StringName, Dictionary]({
 &"scn1_20": true,
 &"scn1_22": true,
 &"scn1_23": true,
+&"scn1_24": true,
 &"scn1_3": true,
 &"scn1_4": true,
 &"scn1_5": true,
@@ -377,7 +386,8 @@ _property_index = Dictionary[StringName, Dictionary]({
 &"scn2_outro_4": true,
 &"scn2_outro_5": true,
 &"scn2_outro_6": true,
-&"scn2_outro_7": true
+&"scn2_outro_7": true,
+&"scn2_outro_8": true
 }
 }
 })
