@@ -67,9 +67,10 @@ func _ready() -> void:
 	Events.next_room.connect(_next_room)
 	Events.game_over.connect(_game_over)
 	Events.victory.connect(_victory)
-	_start_room()
+	Events.start_game.connect(_start_room)
 
 func _start_room(): # title screen will call this to start the game
+	input_event_queue = []
 	%PlayerHand/Pointer.position = pointer_positions[scene_id]
 	# set room 1 nodes visible, others invisible
 	for group in room_groups:
@@ -227,8 +228,13 @@ func _next_room():
 	Events.end_audio.emit()
 
 	scene_id += 1
-	if scene_id >= room_groups.size():
+	if scene_id == room_groups.size():
 		Events.victory.emit()
+		return
+	if scene_id > room_groups.size():
+		Events.start_room_change.emit(4)
+		Events.return_main_menu.emit()
+		scene_id = 0
 		return
 	Events.start_room_change.emit(scene_id)
 
@@ -270,7 +276,6 @@ func _victory():
 	await Events.mid_room_change
 
 	$Victory.open()
-	scene_id = -1
 
 	await Events.end_room_change
 	gamestate = GameState.TRANSITION_WAITINPUT
