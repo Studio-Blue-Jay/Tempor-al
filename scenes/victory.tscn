@@ -68,15 +68,58 @@ offset_transform_enabled = true
 theme_override_colors/font_shadow_color = Color(0.8901961, 0.22873436, 0.215451, 0.88235295)
 theme_override_colors/font_outline_color = Color(0.56, 0.09501332, 0.033600003, 1)
 theme_override_font_sizes/font_size = 48
-text = "You Win!"
+text = "Tempor+al - Credits"
 horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1276808095]
+layout_mode = 2
 
 [node name="Label2" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=13476648]
 layout_mode = 2
 offset_transform_enabled = true
-text = "Press any key to play again"
+text = "Programming: Joshua, Raiya"
 horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/CenterContainer/VBoxContainer/Label2" unique_id=1298205243]
 libraries/ = SubResource("AnimationLibrary_irg28")
 autoplay = &"float_text"
+
+[node name="Label4" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=1165563387]
+layout_mode = 2
+offset_transform_enabled = true
+text = "Art: Jay, Isabelle"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/CenterContainer/VBoxContainer/Label4" unique_id=1512817576]
+root_node = NodePath("../../Label4")
+libraries/ = SubResource("AnimationLibrary_irg28")
+autoplay = &"float_text"
+
+[node name="Label5" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=554067820]
+layout_mode = 2
+offset_transform_enabled = true
+text = "Narrative Design: Wes"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/CenterContainer/VBoxContainer/Label5" unique_id=203394609]
+libraries/ = SubResource("AnimationLibrary_irg28")
+autoplay = &"float_text"
+
+[node name="Label6" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=2130667420]
+layout_mode = 2
+offset_transform_enabled = true
+text = "Audio: Dylan, Malakai"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/CenterContainer/VBoxContainer/Label6" unique_id=1737372156]
+libraries/ = SubResource("AnimationLibrary_irg28")
+autoplay = &"float_text"
+
+[node name="Label7" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=181781620]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=2065173500]
+layout_mode = 2
+offset_transform_enabled = true
+text = "Thanks for playing. Press any key to return to the main menu."
+horizontal_alignment = 1
