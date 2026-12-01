@@ -91,9 +91,10 @@ func _start_room(): # title screen will call this to start the game
 	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		node.set_visible(true)
 	Events.start_audio.emit(room_music[scene_id])
+	Events.set_font.emit(scene_id)
 	gamestate = GameState.DIALOGUE
 	advance_dialogue()
-	
+
 
 func _transition_state():
 	if gamestate == GameState.KEY_INPUT_SEQUENCE:
@@ -159,8 +160,20 @@ func is_next_input_in_queue(event: InputEvent) -> bool:
 	# print_debug("keycode string: ", OS.get_keycode_string(event.keycode))
 	if input_event_queue.back() == "shift" && OS.get_keycode_string(event.keycode) == "Shift":
 		return true
+	var pressed_position = key_positions.get_position(
+		OS.get_keycode_string(event.keycode),
+		scene_id
+	)
+	var target_position = key_positions.get_position(
+		input_event_queue.back(),
+		scene_id
+	)
+	# input valid if matches position
 	return event is InputEventKey && event.is_pressed() && !event.is_echo() \
-			&& OS.get_keycode_string(event.keycode) == input_event_queue.back()
+			&& pressed_position == target_position
+	# input valid if matches exact key
+	# return event is InputEventKey && event.is_pressed() && !event.is_echo() \
+	# 		&& OS.get_keycode_string(event.keycode) == input_event_queue.back()
 
 func get_key_str(event: InputEventKey) -> String:
 	if OS.get_keycode_string(event.keycode) == "Shift":
@@ -252,7 +265,8 @@ func _next_room():
 		scene_id = 0
 		return
 	Events.start_room_change.emit(scene_id)
-	await Events.mid_room_change		
+
+	await Events.mid_room_change
 	%PlayerHand/Pointer.position = pointer_positions[scene_id]
 	for group in room_groups:
 		for node in get_tree().get_nodes_in_group(group):
@@ -274,7 +288,7 @@ func _game_over():
 
 	Events.start_room_change.emit(3)
 	await Events.mid_room_change
-	
+
 	$GameOver.set_dialogue_module(dialogue_module)
 	$GameOver.open()
 	scene_id = scene_id-1

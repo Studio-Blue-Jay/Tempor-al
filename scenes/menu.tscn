@@ -67,6 +67,12 @@ theme = ExtResource("2_vjb58")
 theme_override_font_sizes/font_size = 20
 text = "Audio Settings"
 
+[node name="Label2" type="Label" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio" unique_id=18165277]
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("2_vjb58")
+theme_override_font_sizes/font_size = 20
+
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio" unique_id=158954026]
 layout_mode = 2
 theme_override_constants/h_separation = 12
@@ -108,7 +114,8 @@ theme = ExtResource("3_con2f")
 max_value = 1.0
 step = 0.01
 
-[node name="EasyMode" type="Button" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio" unique_id=1911318995]
+[node name="EasyMode" type="CheckButton" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio" unique_id=558503997]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_vjb58")
 theme_override_constants/h_separation = 10

@@ -18,3 +18,4 @@ signal victory()                         # successful end state
 signal start_game()                      # main menu sends to start game
 signal return_main_menu()                # game sends to return to main menu
 signal toggle_easy_mode()
+signal set_font(scene_id: int)           # sent to change caption font per room

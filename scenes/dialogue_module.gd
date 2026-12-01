@@ -25,7 +25,7 @@ func empty_lines():
 	lines = []
 	currIndex = 0
 	failureLines = []
-	
+
 func reset_failure_ctr():
 	currFailureIndex = 0
 
@@ -45,7 +45,7 @@ func advance_dialogue():
 	currIndex = (currIndex + 1) % len(lines)
 
 func get_next_failure_text() -> String:
-	print(currFailureIndex)
+	# print(currFailureIndex)
 	return failureLines[currFailureIndex].line_text
 
 func advance_failure_dialogue():
