@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://baw6solonq3ip"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_x2jng"]
+
+[resource]
+script = ExtResource("1_x2jng")
+line_text = "The runes are ablaze in pale blue fire. Time stretches before you, all of the future in a never-ending horizon."
+line_id = 18
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

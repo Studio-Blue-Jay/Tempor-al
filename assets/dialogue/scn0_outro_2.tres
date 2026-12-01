@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://c2x2lxfce6mo5"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_7xf2c"]
+
+[resource]
+script = ExtResource("1_7xf2c")
+line_text = "The door breaks open. Men garbed in cardinal reds, carrying knives, scream prayers as they charge towards you."
+line_id = 19
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

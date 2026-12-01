@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://cwh4rfasq4lau"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_1cwfh"]
+
+[resource]
+script = ExtResource("1_1cwfh")
+line_text = "“No time to waste, then…”"
+line_id = 7
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

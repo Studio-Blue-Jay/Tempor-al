@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://8go0exdit830"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_2g8cv"]
+
+[resource]
+script = ExtResource("1_2g8cv")
+line_text = "“In the name of Almighty God, open this door!”"
+line_id = 5
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

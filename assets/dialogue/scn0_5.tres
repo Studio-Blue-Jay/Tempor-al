@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_ra3cx")
 line_text = "BANG BANG BANG. The lock on the door buckles, but it does not give way."
-line_id = 4
+line_id = 12
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://dr1ruks42akxl"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_t0b6v"]
+
+[resource]
+script = ExtResource("1_t0b6v")
+line_text = "In the hollow darkness of the chamber, only the light of the runes reveal my hands as they work across the surface."
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

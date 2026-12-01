@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://bjf3j5ndtwuka"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_v3mkj"]
+
+[resource]
+script = ExtResource("1_v3mkj")
+line_text = "BANG. BANG. BANG."
+line_id = 4
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

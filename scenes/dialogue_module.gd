@@ -11,6 +11,7 @@ func retrieve_lines_from_registry(scene_id):
 	var scene_dialogue := DIALOGUE.filter(&"scene_id", scene_id)
 	for res_id in scene_dialogue:
 		lines.append(DIALOGUE.load_entry(res_id))
+	lines.sort_custom(func(a, b): return a.line_id < b.line_id)
 
 func empty_lines():
 	lines = []
