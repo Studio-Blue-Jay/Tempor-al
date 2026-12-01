@@ -6,7 +6,7 @@ var transitioning_scenes: bool = false
 @export var max_bad_inputs: int = 2 ## max incorrect key presses before game over, counter resets per sequence
 
 var alphas = "QWERTYUIOPASDFGHJKLZXCVBNM"
-var input_event_queue: Array = ["Shift"]
+var input_event_queue: Array = []
 var sequence_time
 @export var sequence_time_1: float = 120 ## time to complete input sequence, in seconds
 @export var sequence_length_1: int = 9 ## number of random keys to input before shift
@@ -57,7 +57,6 @@ func _ready() -> void:
 	dialogue_module.retrieve_lines_from_registry(scene_id)
 	# TODO: this is only intended for testing! makes random sequences the same every run
 	rng.seed = test_seed
-	init_input_event_queue()
 
 	Events.end_text.connect(_dialogue_played)
 	Events.next_room.connect(_next_room)
@@ -74,11 +73,8 @@ func _start_game(): # title screen will call this to start the game
 	for node in get_tree().get_nodes_in_group(room_groups[scene_id]):
 		node.set_visible(true)
 	Events.start_audio.emit(room_audio[scene_id])
-	%KeyLabel.set_text("")
-	%KeyLabel.set_visible(false)
-	%DeathTimer.pause()
-	advance_dialogue()
 	gamestate = GameState.DIALOGUE
+	advance_dialogue()
 
 func _transition_state():
 	if gamestate == GameState.KEY_INPUT_SEQUENCE:
@@ -151,8 +147,7 @@ func get_key_str(event: InputEventKey) -> String:
 	return OS.get_keycode_string(event.keycode)
 
 func init_input_event_queue():
-	while input_event_queue.size() > 1:
-		input_event_queue.pop_back()
+	input_event_queue.append("Shift")
 	var sequence_length = 0
 	match scene_id:
 		0:
@@ -168,6 +163,7 @@ func init_input_event_queue():
 		var i = rng.randi_range(0, len(alphas) - 1)
 		input_event_queue.append(alphas[i])
 	# TODO: all spots with KeyLabel.text should use a prettier method to indicate which key to press
+	print(input_event_queue)
 	%KeyLabel.set_text(input_event_queue.back())
 	%KeyLabel.set_visible(true)
 	%Highlight.set_position(key_positions.get_position(input_event_queue.back(), scene_id))

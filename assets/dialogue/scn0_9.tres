@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://cmhwdp2nugah0"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_08s65"]
+
+[resource]
+script = ExtResource("1_08s65")
+line_text = "And of a young man, with a face just like yours."
+line_id = 8
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

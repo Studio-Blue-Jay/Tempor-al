@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://bh4na63luor7k"]
+
+[ext_resource type="Script" uid="uid://cvdfjxa33y4ut" path="res://scenes/DialogueLine.gd" id="1_3fmxv"]
+
+[resource]
+script = ExtResource("1_3fmxv")
+line_text = "Your eyes glaze over. The runes are hard to see. You see visions of great towers and flying craft."
+line_id = 7
+metadata/_custom_type_script = "uid://cvdfjxa33y4ut"

@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("2_g3y61")
-trigger = 3
+line_text = "The runes glow intensifies. You feel yourself pulled to them, body and soul."
 line_id = 2
 metadata/_custom_type_script = "uid://cvdfjxa33y4ut"
