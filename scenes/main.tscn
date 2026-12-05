@@ -375,9 +375,9 @@ script = ExtResource("7_2wyq8")
 [node name="Room1" type="Label" parent="Persistent/KeyLabel" unique_id=1300047762 groups=["Room1"]]
 visible = false
 offset_left = 677.0
-offset_top = 76.0
+offset_top = 120.0
 offset_right = 717.0
-offset_bottom = 143.0
+offset_bottom = 187.0
 theme = ExtResource("20_gqmmt")
 theme_override_font_sizes/font_size = 48
 
@@ -392,10 +392,10 @@ theme_override_font_sizes/font_size = 48
 
 [node name="Room3" type="Label" parent="Persistent/KeyLabel" unique_id=1129666182 groups=["Room3"]]
 visible = false
-offset_left = 260.0
-offset_top = 31.0
-offset_right = 300.0
-offset_bottom = 98.0
+offset_left = 677.0
+offset_top = 120.0
+offset_right = 717.0
+offset_bottom = 187.0
 theme = ExtResource("20_gqmmt")
 theme_override_font_sizes/font_size = 48
 

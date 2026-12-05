@@ -98,7 +98,7 @@ autoplay = &"float_text"
 [node name="Label5" type="Label" parent="PanelContainer/CenterContainer/VBoxContainer" unique_id=554067820]
 layout_mode = 2
 offset_transform_enabled = true
-text = "Narrative Design: Wes"
+text = "Narrative, Game Design: Wes"
 horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer/CenterContainer/VBoxContainer/Label5" unique_id=203394609]
