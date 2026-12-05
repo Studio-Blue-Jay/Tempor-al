@@ -119,6 +119,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_vjb58")
 theme_override_constants/h_separation = 10
+button_pressed = true
 text = "Toggle Easy Mode On/Off"
 
 [node name="BackToGame" type="Button" parent="MarginContainer/PanelContainer/CenterContainer/HBoxContainer/Audio" unique_id=220349607]

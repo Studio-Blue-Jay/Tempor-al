@@ -77,7 +77,6 @@ func _ready() -> void:
 	Events.victory.connect(_victory)
 	Events.start_game.connect(_start_room)
 	Events.toggle_easy_mode.connect(_toggle_easy_mode)
-	_toggle_easy_mode()
 
 func _start_room(): # title screen will call this to start the game
 	input_event_queue = []
