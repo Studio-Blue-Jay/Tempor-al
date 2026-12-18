@@ -167,12 +167,12 @@ func is_next_input_in_queue(event: InputEvent) -> bool:
 		input_event_queue.back(),
 		scene_id
 	)
-	# input valid if matches position
-	return event is InputEventKey && event.is_pressed() && !event.is_echo() \
-			&& pressed_position == target_position
+	# input valid if matches position - TODO: fix bug in the 3rd act
+	#return event is InputEventKey && event.is_pressed() && !event.is_echo() \
+	#		&& pressed_position == target_position
 	# input valid if matches exact key
-	# return event is InputEventKey && event.is_pressed() && !event.is_echo() \
-	# 		&& OS.get_keycode_string(event.keycode) == input_event_queue.back()
+	return event is InputEventKey && event.is_pressed() && !event.is_echo() \
+	 		&& OS.get_keycode_string(event.keycode) == input_event_queue.back()
 
 func get_key_str(event: InputEventKey) -> String:
 	if OS.get_keycode_string(event.keycode) == "Shift":
